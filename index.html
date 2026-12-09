@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Naturale · Produtos Naturais</title>
+<meta name="description" content="Naturale Produtos Naturais: chás, ervas, temperos, grãos, farinhas, suplementos e snacks a granel. Compre a partir de 100 g.">
+<meta name="theme-color" content="#274901">
+<link rel="icon" href="assets/logo-naturale.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Identidade (Template Naturale) ===== */
+:root{
+  --lime:#80ca2f;      /* #80ca2f / #7fcb2c */
+  --lime-2:#7fcb2c;
+  --leaf:#4b8534;
+  --forest:#274901;
+  --white:#ffffff;
+  --forest-2:#1d3701;
+  --paper:#f5f8ef;
+  --ink:#1b2a0c;
+  --muted:#5d6b51;
+  --line:rgba(39,73,1,.12);
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:22px;
+  --wrap:min(1180px,92vw);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:var(--wrap);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.04;letter-spacing:-.022em;font-optical-sizing:auto}
+h1 .hl,h2 em{font-style:italic;font-weight:500}
+.eyebrow{display:inline-flex;align-items:center;gap:.55em;font-weight:700;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--leaf)}
+.eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
+.dark .eyebrow{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:.95em 1.5em;border-radius:999px;font-weight:700;font-size:.98rem;transition:transform .35s var(--ease),background .3s,color .3s,box-shadow .35s}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-lime{background:var(--lime);color:var(--forest)}
+.btn-lime:hover{background:#93db43;transform:translateY(-2px);box-shadow:0 12px 30px -12px rgba(128,202,47,.8)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+
+/* ===== Barra de progresso ===== */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:100;background:var(--lime);transform-origin:0 50%;transform:scaleX(0)}
+
+/* ===== Header ===== */
+.beta{position:fixed;inset:0 0 auto;z-index:60;height:30px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 12px;background:var(--lime);color:var(--forest);font-size:.8rem;font-weight:600;white-space:nowrap;overflow:hidden}
+.beta a{text-decoration:underline;text-underline-offset:2px}
+.is-beta .hdr{top:30px}.is-beta .progress{top:30px}
+.is-beta .menu-tools{top:94px}
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:18px 0}
+.hdr::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(39,73,1,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .4s}
+.hdr.scrolled::before{opacity:1}
+.hdr.scrolled{box-shadow:0 10px 30px -18px rgba(0,0,0,.6);padding:10px 0}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo img{height:54px;width:auto;transition:height .4s var(--ease)}
+.hdr.scrolled .logo img{height:42px}
+.nav{display:flex;align-items:center;gap:30px;color:#fff;font-weight:600;font-size:.95rem}
+.nav a:not(.btn){position:relative;opacity:.85;transition:opacity .25s}
+.nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--lime);transform:scaleX(0);transition:transform .35s var(--ease)}
+.nav a:not(.btn):hover,.nav a.on{opacity:1}
+.nav a:not(.btn):hover::after,.nav a.on::after{transform:scaleX(1)}
+.nav .btn{padding:.7em 1.2em}
+.burger{display:none;width:44px;height:44px;border-radius:50%;position:relative;z-index:60}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:#fff;border-radius:2px;transition:transform .4s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:26px}
+.menu-open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* ===== Hero ===== */
+.dark{background:var(--forest);color:#fff}
+.hero{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:130px 0 90px;isolation:isolate}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,rgba(0,0,0,.18));z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.9rem,7.6vw,6.4rem)}
+.hero h1 .hl{color:var(--lime)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .line>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.loaded .hero h1 .line>span{transform:none}
+.loaded .hero h1 .line:nth-child(2)>span{transition-delay:.12s}
+.loaded .hero h1 .line:nth-child(3)>span{transition-delay:.24s}
+.hero p.lead{margin-top:26px;max-width:520px;font-size:clamp(1.05rem,1.6vw,1.2rem);color:rgba(255,255,255,.78)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.hero-fade{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease) .55s,transform 1s var(--ease) .55s}
+.loaded .hero-fade{opacity:1;transform:none}
+.stats{display:flex;gap:clamp(22px,4vw,52px);margin-top:56px;padding-top:28px;border-top:1px solid rgba(255,255,255,.14);max-width:560px}
+.stat b{display:block;font-family:var(--display);font-size:clamp(2rem,3.6vw,2.8rem);color:var(--lime);line-height:1}
+.stat>span{font-size:.86rem;color:rgba(255,255,255,.7)}
+.hero-art{position:relative;aspect-ratio:1;max-width:520px;justify-self:end;width:100%}
+.hero-art .ring{position:absolute;inset:6%;border-radius:50%;border:1.5px solid rgba(128,202,47,.28)}
+.hero-art .ring.r2{inset:20%;border-style:dashed;border-color:rgba(255,255,255,.14);animation:spin 60s linear infinite}
+.hero-art .disc{position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3a6a0b,var(--forest-2) 70%);box-shadow:inset 0 0 80px rgba(0,0,0,.35)}
+.hero-art .mono{position:absolute;inset:0;display:grid;place-items:center}
+.hero-art .mono svg{width:62%}
+@keyframes spin{to{transform:rotate(360deg)}}
+.leaf{position:absolute;pointer-events:none;will-change:transform}
+.leaf svg{width:100%;height:auto}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.scroll-cue i{width:1.5px;height:42px;background:linear-gradient(var(--lime),transparent);animation:cue 2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ===== Faixa de categorias ===== */
+.marquee{background:var(--lime);color:var(--forest);overflow:hidden;padding:18px 0;border-block:1px solid rgba(0,0,0,.06)}
+.marquee-track{display:flex;width:max-content;animation:mq 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee span{font-family:var(--display);font-weight:500;font-style:italic;font-size:clamp(1.2rem,2.4vw,1.7rem);padding:0 26px;display:inline-flex;align-items:center;gap:52px;white-space:nowrap}
+.marquee span::after{content:"";width:14px;height:14px;background:var(--forest);mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C9 3 4 9 4 16c0 2 .5 3.5 1 5 1-6 5-10 11-12-5 3-8 7-9 12 9 0 13-6 13-18z'/%3E%3C/svg%3E") center/contain no-repeat;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C9 3 4 9 4 16c0 2 .5 3.5 1 5 1-6 5-10 11-12-5 3-8 7-9 12 9 0 13-6 13-18z'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== Seções ===== */
+section{position:relative}
+#como-comprar{overflow:hidden}
+.sec{padding:clamp(90px,12vw,150px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(40px,6vw,64px)}
+.sec-head h2{font-size:clamp(2.3rem,5vw,4rem);margin-top:14px;max-width:14ch}
+.sec-head p{max-width:440px;color:var(--muted)}
+.dark .sec-head p{color:rgba(255,255,255,.72)}
+
+/* Manifesto com preenchimento palavra por palavra */
+.manifesto{font-family:var(--display);font-weight:500;letter-spacing:-.02em;font-size:clamp(1.9rem,4.4vw,3.5rem);line-height:1.15;max-width:22ch;margin-top:22px}
+.manifesto .w{color:rgba(39,73,1,.16);transition:color .25s}
+.manifesto .w.on{color:var(--forest)}
+.manifesto .w.on.hl{color:var(--leaf)}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:clamp(60px,8vw,100px)}
+.pillar{padding:30px 26px;border-radius:var(--r);background:#fff;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease),border-color .4s}
+.pillar:hover{transform:translateY(-6px);box-shadow:0 24px 50px -30px rgba(39,73,1,.45);border-color:rgba(128,202,47,.6)}
+.pillar .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(128,202,47,.16);color:var(--leaf);margin-bottom:22px}
+.pillar .ic svg{width:26px;height:26px}
+.pillar h3{font-size:1.4rem;margin-bottom:8px}
+.pillar p{color:var(--muted);font-size:.95rem}
+
+/* Categorias */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.cat{position:relative;overflow:hidden;padding:26px 24px 24px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:background .4s,border-color .4s,transform .5s var(--ease)}
+.cat:hover{background:rgba(128,202,47,.1);border-color:rgba(128,202,47,.5);transform:translateY(-4px)}
+.cat .n{font-family:var(--display);font-size:3rem;font-weight:500;color:var(--lime);line-height:1}
+.cat h3{font-size:1.3rem;font-weight:700;margin-top:8px}
+.cat small{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.6);font-size:.85rem;margin-top:14px}
+.cat small svg{width:16px;height:16px;transition:transform .35s var(--ease)}
+.cat:hover small svg{transform:translateX(5px)}
+.cat .bgleaf{position:absolute;right:-26px;top:-20px;width:110px;opacity:.08;transform:rotate(25deg);transition:transform .8s var(--ease),opacity .4s}
+.cat:hover .bgleaf{transform:rotate(5deg) scale(1.1);opacity:.18}
+
+/* Destaques: rolagem horizontal fixada (desktop) */
+.feat{background:var(--paper)}
+.feat-pin{height:300vh;position:relative}
+.feat-sticky{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.feat-track{display:flex;gap:22px;padding-left:max(4vw,calc((100vw - 1180px)/2));will-change:transform}
+.card{flex:0 0 clamp(260px,26vw,330px);border-radius:26px;background:#fff;border:1px solid var(--line);padding:26px;display:flex;flex-direction:column;min-height:400px;position:relative;overflow:hidden}
+.card .art{height:190px;border-radius:18px;display:block;width:100%;margin-bottom:20px;position:relative;overflow:hidden;background:#efe6d6}
+.card .art img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover .art img{transform:scale(1.06)}
+.card .art .peek{position:absolute;left:12px;bottom:12px;padding:.35em .8em;border-radius:999px;background:rgba(255,255,255,.92);color:var(--forest);font-size:.75rem;font-weight:700;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s var(--ease)}
+.card:hover .art .peek,.card .art:focus-visible .peek{opacity:1;transform:none}
+.card-d{font-size:.86rem;color:var(--muted);line-height:1.45;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card h3{margin-bottom:0}
+.noimg{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(135deg,#e9f3dc,#d6e9c0);color:var(--leaf)}
+.noimg svg{width:44%;height:auto}
+
+.card .tag{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--leaf)}
+.card h3{font-size:1.45rem;margin:6px 0 0;line-height:1.1}
+.card .price{margin-top:auto}
+.card .price{display:flex;align-items:baseline;justify-content:space-between;border-top:1px dashed var(--line);margin-top:22px;padding-top:16px}
+.card .price b{font-family:var(--display);font-size:1.7rem;color:var(--forest)}
+.card .price span{color:var(--muted);font-size:.85rem}
+.feat-bar{width:var(--wrap);margin:36px auto 0;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.feat-bar i{display:block;height:100%;width:100%;background:var(--leaf);transform-origin:0;transform:scaleX(0)}
+
+/* Cardápio */
+.menu{background:#fff}
+.menu-tools{position:sticky;top:64px;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:14px 0;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:0 18px;max-width:440px;transition:border-color .3s,box-shadow .3s}
+.search:focus-within{border-color:var(--lime);box-shadow:0 0 0 4px rgba(128,202,47,.18)}
+.search svg{width:18px;color:var(--muted);flex:none}
+.search input{flex:1;border:0;background:none;padding:13px 0;font:inherit;outline:none;color:var(--ink);min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:.5em 1em;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.88rem;color:var(--muted);transition:all .3s var(--ease);white-space:nowrap}
+.chip:hover{border-color:var(--leaf);color:var(--forest)}
+.chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.chip em{font-style:normal;opacity:.55;margin-left:4px;font-size:.8em}
+.menu-group{margin-top:44px}
+.menu-group h3{font-size:clamp(1.5rem,2.6vw,2rem);display:flex;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--forest)}
+.menu-group h3 small{font-family:var(--body);font-size:.85rem;font-weight:600;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 92px 92px 168px;gap:10px;padding:10px 4px;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cols span:not(:first-child){text-align:right}
+.row{display:grid;grid-template-columns:1fr 92px 92px 168px;gap:10px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);transition:background .25s,padding .35s var(--ease)}
+.row:hover{background:var(--paper);padding-inline:14px}
+.row .nm{display:flex;align-items:center;gap:14px;text-align:left;font-weight:600;min-width:0;border-radius:12px}
+.row .nm .th,.ci .th{flex:none;width:52px;height:52px;border-radius:14px;overflow:hidden;background:#efe6d6;transition:transform .4s var(--ease)}
+.row .nm .th img,.ci .th img{width:100%;height:100%;object-fit:cover}
+.row .nm:hover .th{transform:scale(1.06)}
+.row .nm .nt{min-width:0;line-height:1.3}
+.row .nm em{display:block;font-style:normal;font-weight:600;font-size:.75rem;color:var(--leaf);margin-top:3px;opacity:.85;transition:opacity .25s}
+.row .nm em::after{content:" →";transition:margin .3s var(--ease)}
+.row .nm:hover em{opacity:1}
+.row .nm:hover em::after{margin-left:4px}
+.row .nm:hover .nt{color:var(--forest)}
+.row .nm small{display:inline-block;margin-left:8px;padding:.1em .6em;border-radius:999px;font-size:.7rem;font-weight:700;background:rgba(128,202,47,.18);color:var(--leaf);vertical-align:2px}
+.row .pr{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--forest)}
+.row .pr.dim{color:#b5bfa9;font-weight:400}
+.row .pr.un{grid-column:span 2}
+.row .act{grid-column:4}
+.row .lbl{display:none}
+.row.in-cart{background:rgba(128,202,47,.09)}
+.cols .c-act{text-align:right}
+
+/* ===== Pedido: quantidade + carrinho ===== */
+.act{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0}
+.add{display:inline-flex;align-items:center;gap:6px;padding:.5em 1em;border-radius:999px;border:1.5px solid var(--leaf);color:var(--leaf);font-weight:700;font-size:.85rem;transition:background .25s,color .25s,transform .3s var(--ease)}
+.add svg{width:14px;height:14px}
+.add:hover{background:var(--leaf);color:#fff}
+.add:active{transform:scale(.94)}
+.stepper{display:inline-flex;align-items:center;border-radius:999px;background:var(--forest);color:#fff;height:38px;padding:3px;animation:pop .35s var(--ease)}
+@keyframes pop{from{transform:scale(.85);opacity:.4}}
+.stepper button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;font-weight:700;line-height:1;transition:background .2s}
+.stepper button:hover{background:rgba(255,255,255,.14)}
+.stepper label{display:flex;align-items:baseline;gap:2px;padding:0 2px}
+.stepper input{width:48px;border:0;background:none;color:#fff;font:inherit;font-weight:700;font-size:.95rem;text-align:right;outline:none;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper input:focus{background:rgba(255,255,255,.12);border-radius:6px}
+.stepper span{font-size:.8rem;opacity:.75;padding-right:2px}
+.act .sub{font-size:.78rem;font-weight:700;color:var(--leaf);font-variant-numeric:tabular-nums}
+.card .act{align-items:stretch;margin-top:14px}
+.card .add{justify-content:center;padding:.7em 1em}
+.card .stepper{justify-content:space-between}
+.card .act .sub{text-align:right}
+
+.cartbar{position:fixed;left:50%;bottom:20px;z-index:45;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 14px;border-radius:999px;background:var(--forest);color:#fff;box-shadow:0 18px 40px -16px rgba(0,0,0,.55);transform:translate(-50%,140%);transition:transform .55s var(--ease);font-weight:600;max-width:calc(100vw - 32px)}
+.cartbar.show{transform:translate(-50%,0)}
+.cartbar .cb-ic{position:relative;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.cartbar .cb-ic svg{width:20px}
+.cartbar .cb-ic b{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--lime);color:var(--forest);font-size:.72rem;display:grid;place-items:center}
+.cartbar strong{font-family:var(--display);font-size:1.2rem;color:var(--lime);white-space:nowrap}
+.cartbar .cb-go{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:var(--forest);padding:.6em 1.1em;border-radius:999px;font-weight:700;white-space:nowrap}
+.cartbar .cb-go svg{width:16px;height:16px}
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(10,20,0,.45);opacity:0;pointer-events:none;transition:opacity .4s}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(440px,100vw);background:var(--paper);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .55s var(--ease);box-shadow:-20px 0 60px -30px rgba(0,0,0,.5)}
+.cart-open .scrim{opacity:1;pointer-events:auto}
+.drawer{visibility:hidden;transition:transform .55s var(--ease),visibility 0s .6s}
+.cart-open .drawer{transform:none;visibility:visible;transition:transform .55s var(--ease)}
+.cart-open{overflow:hidden}
+.drawer header{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-size:1.7rem}
+.drawer header small{display:block;font-family:var(--body);font-size:.82rem;font-weight:600;color:var(--muted);margin-top:4px}
+.x{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;color:var(--forest);transition:background .2s}
+.x:hover{background:rgba(39,73,1,.08)}
+.dr-list{flex:1;overflow-y:auto;padding:8px 24px;overscroll-behavior:contain}
+.ci{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ci .ci-n{font-weight:700;line-height:1.3;display:flex;gap:12px;align-items:center}
+.ci .th{width:44px;height:44px;border-radius:12px}
+.ci .ci-n small{display:block;font-weight:600;font-size:.76rem;color:var(--muted)}
+.ci .rm{color:var(--muted);font-size:.8rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;justify-self:end;align-self:start}
+.ci .rm:hover{color:#a33}
+.ci .act{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+.ci .act .sub{font-size:1rem;color:var(--forest)}
+.dr-empty{padding:60px 10px;text-align:center;color:var(--muted)}
+.dr-empty svg{width:64px;margin:0 auto 14px;color:var(--lime)}
+.drawer footer{padding:18px 24px 22px;border-top:1px solid var(--line);background:#fff;display:grid;gap:10px}
+.dr-total{display:flex;justify-content:space-between;align-items:baseline}
+.dr-total b{font-family:var(--display);font-size:1.8rem;color:var(--forest)}
+.dr-note{font-size:.78rem;color:var(--muted);line-height:1.45}
+.drawer input:not(.qty),.drawer textarea{width:100%;font:inherit;font-size:.95rem;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--paper);outline:none;resize:none;color:var(--ink)}
+.drawer input:not(.qty):focus,.drawer textarea:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(128,202,47,.2)}
+.drawer .btn{justify-content:center;width:100%}
+.drawer .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.dr-sent{font-size:.84rem;line-height:1.45;padding:10px 12px;border-radius:12px;background:#e8f6d8;color:var(--forest)}
+.dr-sent b{font-variant-numeric:tabular-nums}
+.clear{font-size:.82rem;color:var(--muted);font-weight:600;justify-self:center}
+.clear:hover{color:#a33}
+
+/* Conta do cliente (Entrar com Google) */
+.acc{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:20px;background:rgba(10,20,0,.5);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s,visibility 0s .4s}
+.acc-open .acc{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s}
+.acc-open{overflow:hidden}
+.acc-panel{position:relative;width:min(460px,100%);max-height:calc(100svh - 40px);overflow:auto;background:var(--paper);border-radius:24px;padding:34px 28px 26px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);transform:translateY(24px);transition:transform .5s var(--ease);display:grid;gap:14px;overscroll-behavior:contain}
+.acc-open .acc-panel{transform:none}
+.acc-panel>.x{position:absolute;top:10px;right:10px}
+.acc-panel h3{font-size:clamp(1.5rem,4vw,1.9rem);color:var(--forest);line-height:1.1;padding-right:36px}
+.acc-panel p{font-size:.95rem;line-height:1.55;color:var(--ink)}
+.acc-panel .muted{font-size:.8rem;color:var(--muted);line-height:1.5}
+.acc-panel .err{font-size:.86rem;color:#a33;font-weight:600}
+.acc-panel .f{display:grid;gap:6px;font-size:.85rem;font-weight:700;color:var(--forest)}
+.acc-panel input[type=tel],.acc-panel input[type=text]{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);outline:none}
+.acc-panel input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(128,202,47,.25)}
+.acc-panel .chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45;cursor:pointer}
+.acc-panel .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--leaf)}
+.acc-panel .btn{justify-content:center;width:100%}
+.acc-panel .btn[disabled]{opacity:.5;pointer-events:none}
+.acc-panel .lk{font-weight:700;color:var(--forest);text-decoration:underline;text-underline-offset:3px;font-size:.86rem;justify-self:start}
+.acc-panel .row2{display:flex;flex-wrap:wrap;gap:8px 18px}
+.who{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.who .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--forest);color:var(--lime);font-family:var(--display);font-size:1.3rem;overflow:hidden}
+.who .av img{width:100%;height:100%;object-fit:cover}
+.who b{display:block;line-height:1.25}
+.who small{display:block;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
+.perks{display:grid;gap:8px;font-size:.92rem}
+.perks li{list-style:none;display:flex;gap:10px;align-items:flex-start}
+.perks li::before{content:"";width:18px;height:18px;flex:none;margin-top:2px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' stroke='%23274901' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.cupom{border:2px dashed var(--lime);border-radius:18px;padding:16px;background:#fff;text-align:center;display:grid;gap:4px}
+.cupom small{font-size:.78rem;font-weight:700;color:var(--leaf);text-transform:uppercase;letter-spacing:.08em}
+.cupom b{font-family:var(--display);font-size:1.7rem;color:var(--forest);letter-spacing:.04em}
+.cupom span{font-size:.84rem;color:var(--muted)}
+.gbox{min-height:44px;display:grid;place-items:center}
+.acc-panel ul.priv{display:grid;gap:8px;padding-left:18px;font-size:.9rem;line-height:1.5}
+.acc-panel ul.priv li{list-style:disc}
+.nav .acc-link{display:inline-flex;align-items:center;gap:8px}
+.nav .acc-link .dot{width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--forest);display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.ftr .lkp{color:inherit;opacity:.78;text-decoration:underline;text-underline-offset:3px}
+/* Ficha do produto */
+.sheet{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:rgba(10,20,0,.5);opacity:0;pointer-events:none;transition:opacity .4s}
+.sheet{visibility:hidden;transition:opacity .4s,visibility 0s .45s}
+.sheet-open .sheet{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .4s}
+.sheet-open{overflow:hidden}
+.sheet-panel{position:relative;width:min(860px,100%);max-height:min(88svh,720px);overflow:auto;background:var(--paper);border-radius:28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);transform:translateY(30px) scale(.97);transition:transform .55s var(--ease);overscroll-behavior:contain}
+.sheet-open .sheet-panel{transform:none}
+.sheet-body{display:grid;grid-template-columns:.9fr 1.1fr}
+.sh-img{position:relative;min-height:100%;background:#efe6d6}
+.sh-img img,.sh-img .noimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh-info{padding:38px 36px 30px}
+.sh-info .tag{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--leaf)}
+.sh-info h3{font-size:clamp(1.7rem,3vw,2.3rem);margin:10px 0 16px}
+.sh-prices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pill{display:inline-flex;align-items:baseline;gap:6px;padding:.45em .95em;border-radius:999px;background:var(--forest);color:#fff;font-weight:700;font-variant-numeric:tabular-nums}
+.pill small{font-weight:600;font-size:.75rem;opacity:.75}
+.pill.lt{background:rgba(128,202,47,.2);color:var(--forest)}
+.sh-info h4{font-family:var(--body);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.sh-info p{color:var(--ink);font-size:.98rem;line-height:1.6}
+.sh-info .caution{margin-top:16px;padding:12px 14px;border-radius:14px;background:#fff6e6;color:#7a5200;font-size:.84rem;line-height:1.5}
+.sh-info .sh-min{margin-top:18px;font-size:.84rem;color:var(--muted)}
+.sh-info .act{flex-direction:row;align-items:center;justify-content:space-between;margin-top:12px;padding-top:16px;border-top:1px dashed var(--line)}
+.sh-info .act .sub{font-size:1.05rem;color:var(--forest)}
+.sh-info .add{padding:.75em 1.4em;font-size:.95rem;background:var(--forest);border-color:var(--forest);color:#fff}
+.sh-info .add:hover{background:var(--leaf);border-color:var(--leaf)}
+.sh-x{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.92);box-shadow:0 6px 20px -10px rgba(0,0,0,.4)}
+.sh-cart{display:none;align-items:center;gap:6px;margin:0 36px 28px auto;font-weight:700;font-size:.9rem;color:var(--leaf)}
+.sh-cart svg{width:16px;height:16px}
+.has-cart .sh-cart{display:flex}
+.info-item .extra{display:block;font-weight:600;font-size:.9rem;color:var(--muted)}
+.empty{padding:60px 0;text-align:center;color:var(--muted);display:none}
+.menu-note{margin-top:34px;font-size:.88rem;color:var(--muted)}
+
+/* Como comprar */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{padding:34px 30px;border-radius:var(--r);border:1px solid rgba(255,255,255,.12);position:relative;background:rgba(255,255,255,.03)}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--display);font-weight:500;font-size:3.6rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--lime);display:block;margin-bottom:18px}
+.step h3{font-size:1.5rem;margin-bottom:10px}
+.step p{color:rgba(255,255,255,.72)}
+
+/* Contato */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.contact-card{border-radius:28px;padding:clamp(30px,4vw,50px);background:var(--forest);color:#fff;position:relative;overflow:hidden}
+.contact-card h2{font-size:clamp(2.2rem,4.4vw,3.6rem);margin:14px 0 18px;max-width:12ch}
+.contact-card p{color:rgba(255,255,255,.75);max-width:420px}
+.contact-card .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.contact-card .deco{position:absolute;right:-40px;bottom:-40px;width:260px;opacity:.14}
+.info{display:grid;gap:14px}
+.info-item{display:flex;gap:18px;align-items:flex-start;padding:24px;border-radius:var(--r);background:#fff;border:1px solid var(--line);transition:border-color .3s,transform .4s var(--ease)}
+.info-item:hover{border-color:rgba(128,202,47,.7);transform:translateX(4px)}
+.info-item .ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(128,202,47,.16);color:var(--leaf)}
+.info-item .ic svg{width:22px}
+.info-item small{display:block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.info-item b{font-size:1.05rem;font-weight:700}
+.todo{color:#b46a00}
+
+/* Footer */
+.ftr{padding:70px 0 34px}
+.ftr .top{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.12)}
+.ftr .top img{height:76px;width:auto}
+.ftr nav{display:flex;flex-wrap:wrap;gap:24px;font-weight:600;color:rgba(255,255,255,.78)}
+.ftr nav a:hover{color:var(--lime)}
+.ftr .bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-top:26px;font-size:.85rem;color:rgba(255,255,255,.5)}
+
+/* Botão flutuante */
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--lime);color:var(--forest);display:grid;place-items:center;box-shadow:0 14px 34px -12px rgba(0,0,0,.45);transform:scale(0);transition:transform .5s var(--ease)}
+.fab.show{transform:scale(1)}
+.has-cart .fab,.has-cart .fab.show{transform:scale(0);pointer-events:none}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:28px}
+
+/* ===== Revelação ao rolar ===== */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv-scale{opacity:0;transform:scale(.94);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv-scale.in{opacity:1;transform:none}
+
+/* ===== Responsivo ===== */
+@media (max-width:1024px){
+  .pillars{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-art{position:absolute;right:-18%;top:12%;width:70%;max-width:none;opacity:.35;z-index:-1}
+}
+@media (max-width:860px){
+  .burger{display:block}
+  .nav{position:fixed;inset:0;flex-direction:column;justify-content:center;gap:26px;font-family:var(--display);font-size:2rem;font-weight:700;background:var(--forest);clip-path:circle(0 at calc(100% - 44px) 40px);transition:clip-path .7s var(--ease);z-index:55}
+  .menu-open .nav{clip-path:circle(150% at calc(100% - 44px) 40px)}
+  .nav .btn{font-family:var(--body);font-size:1rem;margin-top:10px}
+  .menu-open{overflow:hidden}
+  .steps,.contact-grid{grid-template-columns:1fr}
+  .feat-pin{height:auto}
+  .feat-sticky{position:relative;height:auto;padding:clamp(90px,12vw,150px) 0}
+  .feat-track{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:4vw;padding-bottom:10px;scrollbar-width:none;transform:none!important}
+  .feat-track::-webkit-scrollbar{display:none}
+  .card{scroll-snap-align:start;flex-basis:78vw;min-height:360px}
+  .feat-bar{display:none}
+}
+@media (max-width:600px){
+  .logo img{height:44px}
+  .hdr.scrolled .logo img{height:36px}
+  .hero{padding-top:110px}
+  .hero .leaf{display:none}
+  .eyebrow{letter-spacing:.12em;font-size:.7rem}
+  .hero-art{width:62%;right:-24%;top:7%;opacity:.22}
+  .stats{gap:22px}
+  .stat>span{font-size:.78rem}
+  .pillars{grid-template-columns:1fr}
+  .cats{grid-template-columns:1fr 1fr;gap:10px}
+  .cat{min-height:150px;padding:20px 18px}
+  .cat .n{font-size:2.3rem}
+  .cat h3{font-size:1.05rem}
+  .cols{display:none}
+  .row{grid-template-columns:1fr auto;row-gap:4px}
+  .row .nm{grid-column:1/-1}
+  .row .nm .th{width:46px;height:46px}
+  .sheet{padding:0;align-items:end}
+  .sheet-panel{width:100%;max-height:92svh;border-radius:26px 26px 0 0;transform:translateY(100%)}
+  .sheet-body{grid-template-columns:1fr}
+  .sh-img{height:220px;min-height:0}
+  .sh-info{padding:24px 22px 18px}
+  .sh-cart{margin:0 22px 24px auto}
+  .row .pr{text-align:left;font-size:.92rem}
+  .row .pr.p1k{text-align:right}
+  .row .pr.un{grid-column:1/-1}
+  .row .lbl{display:inline;font-weight:400;color:var(--muted);font-size:.8rem;margin-right:4px}
+  .row .pr{grid-column:1}
+  .row .pr.p1k{text-align:left}
+  .row .pr.un{grid-column:1}
+  .row .act{grid-column:2;grid-row:2 / span 2;align-self:center}
+  .row .pr.un ~ .act{grid-row:2}
+  .cartbar{--tx:0;left:12px;right:12px;transform:translateY(140%);max-width:none;justify-content:space-between}
+  .cartbar.show{transform:none}
+  .cartbar .cb-txt{display:none}
+  .drawer{width:100vw}
+  .menu-tools{top:56px}
+  .is-beta .menu-tools{top:86px}
+  .beta .bx{display:none}
+  .scroll-cue{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv,.rv-scale,.hero-fade,.hero h1 .line>span{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Folha reutilizável (inspirada nos elementos gráficos do template) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 100 100"><path d="M92 6C48 6 14 26 10 64c-1 9 1 19 6 30 2-24 14-44 40-60C34 52 24 70 20 94c42-2 70-30 72-88z" fill="currentColor"/></symbol>
+  <symbol id="leaf2" viewBox="0 0 100 100"><path d="M50 2C30 22 18 42 22 64c3 16 14 28 28 34 14-6 25-18 28-34C82 42 70 22 50 2z" fill="currentColor"/><path d="M50 14v80" stroke="rgba(0,0,0,.18)" stroke-width="2.5" fill="none"/></symbol>
+  <symbol id="sprout" viewBox="0 0 120 120"><path d="M60 112V58" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M60 64C60 36 40 20 12 22c0 26 20 42 48 42z" fill="currentColor"/><path d="M60 52c0-26 18-40 46-40 0 24-18 40-46 40z" fill="currentColor" opacity=".7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.4z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="beta" id="beta" hidden><span>Versão de teste<span class="bx"> do site · pedidos marcados como TESTE</span></span><a href="#conta" class="js-acc" id="betaCup" hidden>Ganhe um cupom</a><a id="betaFb" href="#">Dar opinião</a></div>
+<div class="progress" id="progress"></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#inicio" class="logo" aria-label="Naturale, início"><img src="assets/logo-naturale.png" alt="Naturale Produtos Naturais"></a>
+    <nav class="nav" id="nav">
+      <a href="#sobre">Sobre</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#como-comprar">Como comprar</a>
+      <a href="#contato">Contato</a>
+      <a href="#conta" class="acc-link js-acc" id="accLink" hidden>Entrar</a>
+      <a href="#" class="btn btn-lime js-wa"><svg><use href="#wa"/></svg>Fazer pedido</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero dark" id="inicio">
+  <div class="leaf" data-speed="-0.25" style="left:-60px;top:16%;width:190px;color:var(--leaf);transform:rotate(-30deg)"><svg><use href="#leaf"/></svg></div>
+  <div class="leaf" data-speed="0.18" style="left:44%;bottom:8%;width:70px;color:var(--lime);opacity:.5"><svg><use href="#leaf2"/></svg></div>
+  <div class="leaf" data-speed="-0.4" style="right:6%;top:12%;width:56px;color:#0a6b38;opacity:.8"><svg><use href="#leaf2"/></svg></div>
+
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow hero-fade">Produtos naturais · a granel</span>
+      <h1 style="margin-top:20px">
+        <span class="line"><span>Natural</span></span>
+        <span class="line"><span>na medida</span></span>
+        <span class="line"><span class="hl">certa.</span></span>
+      </h1>
+      <p class="lead hero-fade">Chás, ervas, temperos, grãos, farinhas, suplementos e snacks. Você leva a partir de 50 g, só o que vai usar, com preço justo e sem desperdício.</p>
+      <div class="ctas hero-fade">
+        <a href="#cardapio" class="btn btn-lime">Ver cardápio <svg><use href="#arrow"/></svg></a>
+        <a href="#" class="btn btn-ghost js-ig"><svg><use href="#ig"/></svg>@naturale_of</a>
+      </div>
+      <div class="stats hero-fade">
+        <div class="stat"><b data-count="98">0</b><span>produtos</span></div>
+        <div class="stat"><b data-count="10">0</b><span>categorias</span></div>
+        <div class="stat"><b><span data-count="50">0</span>g</b><span>compra mínima</span></div>
+      </div>
+    </div>
+    <div class="hero-art hero-fade" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="disc"></div>
+      <div class="ring r2"></div>
+      <div class="mono" data-speed="0.08"><svg viewBox="0 0 120 120" style="color:var(--lime)"><use href="#sprout"/></svg></div>
+    </div>
+  </div>
+  <div class="scroll-cue"><i></i>role</div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mq"></div></div>
+
+<!-- ============ SOBRE ============ -->
+<section class="sec" id="sobre">
+  <div class="wrap">
+    <span class="eyebrow rv">Sobre a Naturale</span>
+    <p class="manifesto" id="manifesto">A Naturale nasceu para deixar a alimentação natural *simples.* Produtos selecionados, vendidos a granel, para você comprar *a quantidade certa* e cuidar da saúde *sem complicação.*</p>
+
+    <div class="pillars">
+      <div class="pillar rv" style="--d:0s">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 12a2 2 0 0 1-2 1.8h-9a2 2 0 0 1-2-1.8L4 7zm4 0V5a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+        <h3>A granel</h3><p>Compre a partir de 50 g, ou o quanto precisar. Menos embalagem, menos desperdício.</p>
+      </div>
+      <div class="pillar rv" style="--d:.08s">
+        <div class="ic"><svg viewBox="0 0 24 24"><use href="#leaf"/></svg></div>
+        <h3>Variedade</h3><p>Quase 100 itens entre chás, temperos, grãos, farinhas e funcionais.</p>
+      </div>
+      <div class="pillar rv" style="--d:.16s">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5C17 5.6 14.8 4 12 4S7 5.6 7 7.5 9.2 11 12 11.5s5 1.6 5 3.5-2.2 3.5-5 3.5-5-1.6-5-3.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <h3>Preço claro</h3><p>Tabela com valor por 100 g e por 1 kg. Quanto mais leva, mais economiza.</p>
+      </div>
+      <div class="pillar rv" style="--d:.24s">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M20 15.5a8 8 0 1 1-3-12.4M8 11l3 3 9-9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Atendimento</h3><p>Ficou em dúvida sobre um produto? A gente te ajuda a escolher.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIAS ============ -->
+<section class="sec dark" id="categorias">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">Categorias</span><h2 class="rv" style="--d:.06s">Tudo que a sua <em>despensa</em> pede.</h2></div>
+      <p class="rv" style="--d:.12s">Toque numa categoria para ver os produtos e preços no cardápio.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<!-- ============ DESTAQUES ============ -->
+<section class="feat" id="destaques">
+  <div class="feat-pin" id="featPin">
+    <div class="feat-sticky">
+      <div class="wrap sec-head" style="margin-bottom:40px">
+        <div><span class="eyebrow">Destaques</span><h2>Os mais <em>procurados.</em></h2></div>
+        <p>Os itens com mais saída em lojas de produtos naturais, que você encontra aqui. Toque para ver para que serve e como consumir.</p>
+      </div>
+      <div class="feat-track" id="featTrack"></div>
+      <div class="feat-bar"><i id="featBar"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARDÁPIO ============ -->
+<section class="sec menu" id="cardapio">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:10px">
+      <div><span class="eyebrow rv">Cardápio completo</span><h2 class="rv" style="--d:.06s">Nossos produtos e <em>preços.</em></h2></div>
+      <p class="rv" style="--d:.12s">Escolha a quantidade a partir de 50 g e monte seu pedido. Acima de 1 kg, vale o preço do quilo.</p>
+    </div>
+    <div class="menu-tools">
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Buscar produto (ex.: chia, canela, colágeno)" aria-label="Buscar produto"></label>
+      <div class="chips" id="chips" role="tablist" aria-label="Filtrar por categoria"></div>
+    </div>
+    <div id="menuList"></div>
+    <p class="empty" id="empty">Nenhum produto encontrado. Tente outra palavra.</p>
+    <p class="menu-note">Preços sujeitos a alteração sem aviso prévio. Consulte disponibilidade na loja.</p>
+  </div>
+</section>
+
+<!-- ============ COMO COMPRAR ============ -->
+<section class="sec dark" id="como-comprar">
+  <div class="leaf" data-speed="-0.12" style="right:-50px;top:10%;width:160px;color:var(--leaf);opacity:.5;transform:scaleX(-1)"><svg><use href="#leaf"/></svg></div>
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">Como comprar</span><h2 class="rv" style="--d:.06s">Simples <em>assim.</em></h2></div>
+    </div>
+    <div class="steps">
+      <div class="step rv" style="--d:0s"><h3>Escolha</h3><p>No cardápio, toque em Adicionar e ajuste a quantidade: a partir de 50 g, sem limite.</p></div>
+      <div class="step rv" style="--d:.1s"><h3>Peça</h3><p>Revise seu pedido e envie pelo WhatsApp com um toque. Ou venha direto na loja.</p></div>
+      <div class="step rv" style="--d:.2s"><h3>Aproveite</h3><p>A gente pesa, separa e confirma o valor com você. É só retirar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTATO ============ -->
+<section class="sec" id="contato">
+  <div class="wrap contact-grid">
+    <div class="contact-card rv-scale">
+      <svg class="deco" viewBox="0 0 120 120" style="color:var(--lime)"><use href="#sprout"/></svg>
+      <span class="eyebrow">Fale com a gente</span>
+      <h2>Vem pra <em>Naturale.</em></h2>
+      <p>Tire dúvidas, faça seu pedido ou passe na loja. Será um prazer te atender.</p>
+      <div class="ctas">
+        <a href="#" class="btn btn-lime js-wa"><svg><use href="#wa"/></svg>WhatsApp</a>
+        <a href="#" class="btn btn-ghost js-ig"><svg><use href="#ig"/></svg>Instagram</a>
+      </div>
+    </div>
+    <div class="info">
+      <a class="info-item rv" style="--d:.05s" id="infoAddr" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
+        <div><small>Endereço</small><b data-store="endereco"></b><span class="extra" data-store="complemento"></span></div>
+      </a>
+      <div class="info-item rv" style="--d:.1s" id="infoHours">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+        <div><small>Horário</small><b data-store="horario"></b></div>
+      </div>
+      <a class="info-item rv js-wa" style="--d:.15s" href="#">
+        <div class="ic"><svg><use href="#wa"/></svg></div>
+        <div><small>WhatsApp</small><b data-store="whatsappTexto"></b></div>
+      </a>
+      <a class="info-item rv" style="--d:.18s" id="infoMail">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg></div>
+        <div><small>E-mail</small><b data-store="email"></b></div>
+      </a>
+      <a class="info-item rv js-ig" style="--d:.22s" href="#">
+        <div class="ic"><svg><use href="#ig"/></svg></div>
+        <div><small>Instagram</small><b data-store="instagram"></b></div>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr dark">
+  <div class="wrap">
+    <div class="top">
+      <img src="assets/logo-naturale.png" alt="Naturale Produtos Naturais">
+      <nav><a href="#sobre">Sobre</a><a href="#categorias">Categorias</a><a href="#cardapio">Cardápio</a><a href="#como-comprar">Como comprar</a><a href="#contato">Contato</a></nav>
+    </div>
+    <div class="bot"><span>© <span id="yr"></span> Naturale Produtos Naturais</span><span>Qualidade, saúde e equilíbrio. · <a href="#privacidade" class="lkp js-priv">Privacidade</a></span></div>
+  </div>
+</footer>
+
+<a href="#" class="fab js-wa" id="fab" aria-label="Pedir pelo WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<!-- Ficha do produto -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" aria-hidden="true">
+  <div class="sheet-panel">
+    <button class="x sh-x" id="shClose" aria-label="Fechar detalhes">&times;</button>
+    <div class="sheet-body" id="sheetBody"></div>
+    <button class="sh-cart" id="shCart">Ver meu pedido <svg><use href="#arrow"/></svg></button>
+  </div>
+</div>
+
+<!-- Conta do cliente -->
+<div class="acc" id="acc" role="dialog" aria-modal="true" aria-labelledby="accTitle" aria-hidden="true">
+  <div class="acc-panel" id="accPanel"></div>
+</div>
+
+<!-- Barra e gaveta do pedido -->
+<button class="cartbar" id="cartbar" aria-label="Ver pedido">
+  <span class="cb-ic"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8zm4 0V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg><b id="cbCount">0</b></span>
+  <span class="cb-txt">Seu pedido</span>
+  <strong id="cbTotal">R$ 0,00</strong>
+  <span class="cb-go">Ver pedido <svg><use href="#arrow"/></svg></span>
+</button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" aria-hidden="true">
+  <header><div><h3 id="drTitle">Seu pedido</h3><small id="drSub"></small></div><button class="x" id="drClose" aria-label="Fechar pedido">&times;</button></header>
+  <div class="dr-list" id="drList"></div>
+  <footer>
+    <div class="dr-total"><span>Total estimado</span><b id="drTotal">R$ 0,00</b></div>
+    <p class="dr-note">Até 999 g, o valor é proporcional ao preço de 100 g; a partir de 1 kg, ao preço do quilo. O valor final é confirmado na pesagem.</p>
+    <input id="cName" placeholder="Seu nome" autocomplete="name">
+    <textarea id="cObs" rows="2" placeholder="Observações (opcional)"></textarea>
+    <a class="btn btn-lime" id="sendWA" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Enviar pedido pelo WhatsApp</a>
+    <p class="dr-sent" id="sendNote" hidden></p>
+    <button class="clear" id="clearCart">Limpar pedido</button>
+  </footer>
+</aside>
+
+<!-- Catálogo (gerado de 01_precos/catalogo.json) -->
+<script>
+window.CATALOGO = [{"n": "Beterraba (desidratada)", "c": "Alimentos e snacks", "t": "A granel", "p100": "R$ 8,99", "p1k": "R$ 85,00", "pu": null, "s": "Petisco crocante de beterraba; também vai em saladas e lanches.", "u": "Pronto para comer. Depois de aberto, guarde em pote bem fechado para manter a crocância.", "img": "beterraba.jpg"}, {"n": "Castanha de caju caramelizada", "c": "Alimentos e snacks", "t": "A granel", "p100": "R$ 10,99", "p1k": "R$ 104,00", "pu": null, "s": "Castanha com cobertura doce e crocante, para petiscar ou finalizar sobremesas.", "u": "Pronto para comer. Depois de aberto, guarde em pote bem fechado para manter a crocância.", "img": "caju.jpg"}, {"n": "Chips de banana", "c": "Alimentos e snacks", "t": "A granel", "p100": "R$ 17,50", "p1k": "R$ 171,50", "pu": null, "s": "Snack crocante de banana, para lanches, lancheira e para comer com iogurte.", "u": "Pronto para comer. Depois de aberto, guarde em pote bem fechado para manter a crocância.", "img": "chips_banana.jpg"}, {"n": "Chips de batata-doce defumada", "c": "Alimentos e snacks", "t": "A granel", "p100": "R$ 15,99", "p1k": "R$ 152,00", "pu": null, "s": "Snack crocante e levemente defumado, uma opção para petiscar.", "u": "Pronto para comer. Depois de aberto, guarde em pote bem fechado para manter a crocância.", "img": "chips_batata_doce.jpg"}, {"n": "Chocolate (50%)", "c": "Alimentos e snacks", "t": "A granel", "p100": "R$ 10,99", "p1k": "R$ 104,00", "pu": null, "s": "Chocolate meio amargo para receitas, coberturas ou para comer puro.", "u": "Derreta em banho-maria ou no micro-ondas em intervalos de 30 segundos, mexendo entre eles.", "img": "chocolate.jpg"}, {"n": "Frutas cristalizadas", "c": "Alimentos e snacks", "t": "A granel", "p100": "R$ 3,49", "p1k": "R$ 33,00", "pu": null, "s": "Para panetones, bolos, pães doces e receitas de festas.", "u": "Passe na farinha antes de juntar à massa, para não afundarem.", "img": "frutas_cristalizadas.jpg"}, {"n": "Granola (tradicional)", "c": "Alimentos e snacks", "t": "A granel", "p100": "R$ 3,99", "p1k": "R$ 38,00", "pu": null, "s": "Para café da manhã e lanches com iogurte, leite, frutas ou açaí.", "u": "Use 2 a 4 colheres (sopa) com iogurte, leite, frutas ou açaí.", "img": "granola.jpg"}, {"n": "Granola de frutas", "c": "Alimentos e snacks", "t": "A granel", "p100": "R$ 4,49", "p1k": "R$ 43,00", "pu": null, "s": "Granola com frutas secas para iogurtes, açaí, frutas e lanches.", "u": "Use 2 a 4 colheres (sopa) com iogurte, leite, frutas ou açaí.", "img": "granola_frutas.jpg"}, {"n": "Boldo em folha", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 10,99", "p1k": "R$ 104,00", "pu": null, "s": "Folhas para chá, tradicionalmente consumido após refeições pesadas.", "u": "Infusão: 1 colher (sopa) para 1 xícara (200 ml) de água fervente. Abafe por 5 a 10 minutos e coe. Tome até 2 xícaras por dia, por poucos dias.", "img": "boldo.jpg"}, {"n": "Camomila (flor)", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 10,99", "p1k": "R$ 104,00", "pu": null, "s": "Flores para chá suave e perfumado, tradicionalmente tomado à noite para relaxar.", "u": "Infusão: 1 colher (sopa) para 1 xícara (200 ml) de água fervente. Abafe por 5 a 10 minutos e coe. Ótimo à noite, antes de dormir.", "img": "camomila.jpg"}, {"n": "Canela de velho", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 4,49", "p1k": "R$ 43,00", "pu": null, "s": "Erva de uso tradicional em chás, muito procurada no dia a dia de pessoas mais ativas.", "u": "Infusão: 1 colher (sopa) para 1 xícara (200 ml) de água fervente. Abafe por 5 a 10 minutos e coe. Até 2 xícaras por dia.", "img": "canela_velho.jpg"}, {"n": "Capim-limão", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 6,99", "p1k": "R$ 66,00", "pu": null, "s": "Chá de aroma cítrico e sabor agradável, quente ou gelado. Também conhecido como capim-santo.", "u": "Infusão: 1 colher (sopa) para 1 xícara (200 ml) de água fervente. Abafe por 5 a 10 minutos e coe. Fica ótimo quente ou gelado.", "img": "capim_limao.jpg"}, {"n": "Cardo mariano", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 11,49", "p1k": "R$ 109,00", "pu": null, "s": "Sementes usadas tradicionalmente em chás e infusões ligadas ao cuidado com o fígado.", "u": "Amasse levemente 1 colher (chá) das sementes e ferva em 1 xícara de água por 10 minutos. Coe e beba morno.", "img": "cardo.jpg"}, {"n": "Catuaba", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 6,49", "p1k": "R$ 62,00", "pu": null, "s": "Casca de árvore brasileira, usada tradicionalmente em chás e bebidas tônicas.", "u": "Ferva 1 colher (sopa) em 1 xícara (200 ml) de água por 5 a 10 minutos. Abafe, espere amornar e coe.", "img": "catuaba.jpg"}, {"n": "Cavalinha", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 10,99", "p1k": "R$ 104,00", "pu": null, "s": "Erva para chá de uso tradicional, rica em minerais como o silício.", "u": "Infusão: 1 colher (sopa) para 1 xícara (200 ml) de água fervente. Abafe por 5 a 10 minutos e coe. Prefira usar por períodos curtos.", "img": "cavalinha.jpg"}, {"n": "Chá seca barriga", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 5,99", "p1k": "R$ 57,00", "pu": null, "s": "Mistura de ervas para chá, procurada para acompanhar uma rotina de alimentação equilibrada.", "u": "Infusão: 1 colher (sopa) para 1 xícara (200 ml) de água fervente. Abafe por 5 a 10 minutos e coe. Até 2 xícaras por dia, junto com uma alimentação equilibrada.", "img": "seca_barriga.jpg"}, {"n": "Chá verde", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 4,99", "p1k": "R$ 47,00", "pu": null, "s": "Folhas para chá com cafeína natural. Ótimo quente ou gelado, com limão ou hortelã.", "u": "1 colher (chá) para 1 xícara de água quente, mas não fervente (cerca de 80 °C), por 3 minutos. Tem cafeína: evite à noite.", "img": "cha_verde.jpg"}, {"n": "Erva-doce", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 4,99", "p1k": "R$ 47,00", "pu": null, "s": "Sementes para chá de sabor adocicado, tradicionalmente tomado após as refeições. Também vai em pães e bolos.", "u": "1 colher (chá) de sementes para 1 xícara de água fervente. Abafe por 5 minutos e coe.", "img": "erva_doce.jpg"}, {"n": "Espinheira-santa", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 7,99", "p1k": "R$ 76,00", "pu": null, "s": "Folhas para chá, tradicionalmente usadas no cuidado com o estômago.", "u": "Infusão: 1 colher (sopa) para 1 xícara (200 ml) de água fervente. Abafe por 5 a 10 minutos e coe.", "img": "espinheira.jpg"}, {"n": "Hibisco", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 7,99", "p1k": "R$ 76,00", "pu": null, "s": "Flores para chá de cor vermelha intensa e sabor ácido, quente ou gelado.", "u": "1 colher (sopa) para 500 ml de água quente, por 5 minutos. Também fica ótimo gelado, com limão.", "img": "hibisco.jpg"}, {"n": "Hortelã em flocos", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 4,49", "p1k": "R$ 43,00", "pu": null, "s": "Para chás refrescantes, sucos, quibes, saladas e molhos.", "u": "Infusão: 1 colher (sopa) para 1 xícara (200 ml) de água fervente. Abafe por 5 a 10 minutos e coe. Na cozinha, use em sucos, quibes e saladas.", "img": "hortela.jpg"}, {"n": "Mulungu", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 6,99", "p1k": "R$ 66,00", "pu": null, "s": "Casca usada tradicionalmente em chás calmantes, à noite.", "u": "Ferva 1 colher (sopa) em 1 xícara (200 ml) de água por 5 a 10 minutos. Abafe, espere amornar e coe. Tome à noite.", "img": "mulungu.jpg"}, {"n": "Sene em folhas", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 3,99", "p1k": "R$ 38,00", "pu": null, "s": "Folhas para chá de uso tradicional como laxante. Use por pouco tempo e com orientação.", "u": "1 colher (chá) para 1 xícara de água quente, à noite. Não use por mais de uma semana. Não indicado para gestantes e crianças.", "img": "sene.jpg"}, {"n": "Unha de gato", "c": "Chás e ervas", "t": "A granel", "p100": "R$ 8,00", "p1k": "R$ 73,50", "pu": null, "s": "Casca de planta amazônica usada tradicionalmente em chás e infusões.", "u": "Ferva 1 colher (sopa) em 1 xícara (200 ml) de água por 5 a 10 minutos. Abafe, espere amornar e coe.", "img": "unha_gato.jpg"}, {"n": "Aveia em flocos finos", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 2,49", "p1k": "R$ 24,00", "pu": null, "s": "Para mingaus, vitaminas, bolos, panquecas e para engrossar receitas.", "u": "Use 2 a 3 colheres (sopa) em mingaus, vitaminas ou frutas. Também substitui parte da farinha em bolos.", "img": "aveia.jpg"}, {"n": "Extrato de soja", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 4,49", "p1k": "R$ 43,00", "pu": null, "s": "Pó de soja para preparar bebida vegetal e para usar em receitas.", "u": "Dissolva 2 colheres (sopa) em 1 copo (200 ml) de água e misture bem. Também vai em bolos e pães.", "img": "extrato_soja.jpg"}, {"n": "Farelo de aveia", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 2,29", "p1k": "R$ 22,00", "pu": null, "s": "Fonte de fibras para iogurtes, vitaminas, pães, bolos e panquecas.", "u": "1 a 2 colheres (sopa) por dia em iogurtes, frutas ou vitaminas, com bastante água.", "img": "farelo_aveia.jpg"}, {"n": "Farinha de banana verde", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 4,49", "p1k": "R$ 43,00", "pu": null, "s": "Fonte de fibras; pode ser usada em vitaminas, mingaus, bolos e panquecas.", "u": "1 a 2 colheres (sopa) por dia em vitaminas, iogurtes ou receitas.", "img": "farinha_banana.jpg"}, {"n": "Farinha de linhaça", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 3,99", "p1k": "R$ 38,00", "pu": null, "s": "Linhaça já moída para vitaminas, iogurtes, pães, bolos e empanados.", "u": "1 a 2 colheres (sopa) por dia. Depois de aberta, guarde na geladeira em pote fechado.", "img": "farinha_linhaca.jpg"}, {"n": "Farinha de maca peruana", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 6,99", "p1k": "R$ 66,00", "pu": null, "s": "Raiz andina em pó, procurada para energia e disposição. Para vitaminas e sucos.", "u": "1 colher (chá) a 1 colher (sopa) por dia em vitaminas, sucos ou shakes, de preferência pela manhã.", "img": "maca.jpg"}, {"n": "Farinha de maca peruana preta", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 8,49", "p1k": "R$ 81,00", "pu": null, "s": "Variedade preta da maca, sabor mais intenso. Para vitaminas, sucos e shakes.", "u": "1 colher (chá) a 1 colher (sopa) por dia em vitaminas, sucos ou shakes, de preferência pela manhã.", "img": "maca_preta.jpg"}, {"n": "Farinha de uva", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 5,99", "p1k": "R$ 57,00", "pu": null, "s": "Feita da casca e semente da uva. Para iogurtes, vitaminas, sucos e receitas.", "u": "1 colher (sopa) por dia em iogurtes, vitaminas ou sucos.", "img": "farinha_uva.jpg"}, {"n": "Fibra de maçã (farinha)", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 7,49", "p1k": "R$ 71,00", "pu": null, "s": "Fonte de fibras para sucos, iogurtes, vitaminas e receitas.", "u": "1 colher (sopa) por dia em sucos, iogurtes ou vitaminas, com bastante água.", "img": "fibra_maca.jpg"}, {"n": "Psyllium (60%)", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 4,99", "p1k": "R$ 47,00", "pu": null, "s": "Fibra que forma gel. Usada em vitaminas e para dar liga a pães e receitas sem glúten.", "u": "1 colher (sobremesa) em 1 copo de água ou suco. Beba logo, antes de engrossar, e tome mais água ao longo do dia. Em pães sem glúten, siga a receita.", "img": "psyllium.jpg"}, {"n": "Psyllium 80%", "c": "Farinhas, fibras e cereais", "t": "A granel", "p100": "R$ 6,00", "p1k": "R$ 57,50", "pu": null, "s": "Versão mais concentrada do psyllium, para dar liga a pães sem glúten e para enriquecer com fibras.", "u": "1 colher (chá) em 1 copo de água ou suco. Beba logo, antes de engrossar, e tome mais água ao longo do dia. Em pães sem glúten, siga a receita.", "img": "psyllium.jpg"}, {"n": "Amendoim partido granel", "c": "Grãos e sementes", "t": "A granel", "p100": "R$ 2,99", "p1k": "R$ 28,00", "pu": null, "s": "Para paçocas, doces, farofas, saladas, granolas e coberturas.", "u": "Toste por alguns minutos em frigideira seca para realçar o sabor. Use em doces, farofas e coberturas.", "img": "amendoim.jpg"}, {"n": "Gergelim (natural com casca)", "c": "Grãos e sementes", "t": "A granel", "p100": "R$ 3,49", "p1k": "R$ 33,00", "pu": null, "s": "Para pães, saladas, sushi, biscoitos e para fazer tahine.", "u": "Toste em frigideira seca por 2 a 3 minutos antes de usar, para realçar o sabor.", "img": "gergelim.jpg"}, {"n": "Gergelim preto", "c": "Grãos e sementes", "t": "A granel", "p100": "R$ 5,99", "p1k": "R$ 57,00", "pu": null, "s": "Sabor mais intenso e visual marcante em pães, sushi, saladas e finalizações.", "u": "Use cru ou levemente tostado, polvilhado sobre pães, saladas e pratos prontos.", "img": "gergelim_preto.jpg"}, {"n": "Linhaça dourada", "c": "Grãos e sementes", "t": "A granel", "p100": "R$ 3,99", "p1k": "R$ 38,00", "pu": null, "s": "Fonte de fibras para iogurtes, vitaminas, pães, bolos e saladas.", "u": "1 a 2 colheres (sopa) por dia. Triture na hora para melhor aproveitamento e beba bastante água.", "img": "linhaca_dourada.jpg"}, {"n": "Linhaça marrom", "c": "Grãos e sementes", "t": "A granel", "p100": "R$ 7,00", "p1k": "R$ 67,00", "pu": null, "s": "Fonte de fibras para pães, bolos, mingaus e vitaminas. Pode ser triturada na hora.", "u": "1 a 2 colheres (sopa) por dia. Triture na hora para melhor aproveitamento e beba bastante água.", "img": "linhaca_marrom.jpg"}, {"n": "Semente de abóbora crua", "c": "Grãos e sementes", "t": "A granel", "p100": "R$ 10,99", "p1k": "R$ 104,00", "pu": null, "s": "Petisco nutritivo; também vai em saladas, granolas e pães. Pode ser torrada em casa.", "u": "Coma um punhado como petisco ou toste no forno a 180 °C por cerca de 10 minutos.", "img": "abobora.jpg"}, {"n": "Semente de chia premium", "c": "Grãos e sementes", "t": "A granel", "p100": "R$ 5,49", "p1k": "R$ 52,00", "pu": null, "s": "Fonte de fibras. Forma gel na água: ideal para pudins, sucos, iogurtes e receitas.", "u": "1 colher (sopa) por dia em iogurtes, sucos ou frutas. Para pudim: 3 colheres (sopa) em 1 xícara de leite, 4 horas na geladeira. Beba bastante água.", "img": "chia.jpg"}, {"n": "Semente de girassol (sem casca)", "c": "Grãos e sementes", "t": "A granel", "p100": "R$ 3,49", "p1k": "R$ 33,00", "pu": null, "s": "Crocante para saladas, pães, granolas, iogurtes ou como petisco.", "u": "Pronta para comer. Polvilhe sobre saladas e iogurtes ou toste levemente.", "img": "girassol.jpg"}, {"n": "Bicarbonato de sódio", "c": "Limpeza", "t": "A granel", "p100": "R$ 1,69", "p1k": "R$ 16,00", "pu": null, "s": "Multiuso na limpeza: tira odores, ajuda a remover gordura e clareia junto com vinagre.", "u": "Para limpar, faça uma pasta com um pouco de água, ou dissolva 1 colher (sopa) em 1 litro de água morna.", "img": null}, {"n": "Percarbonato de sódio", "c": "Limpeza", "t": "A granel", "p100": "R$ 4,99", "p1k": "R$ 47,00", "pu": null, "s": "Alvejante em pó sem cloro, para clarear roupas e tirar manchas.", "u": "Dissolva 1 a 2 colheres (sopa) em água quente e deixe as roupas de molho por 30 minutos. Teste antes em tecidos coloridos. Não ingerir.", "img": null}, {"n": "Colágeno hidrolisado", "c": "Suplementos e funcionais", "t": "A granel", "p100": "R$ 20,99", "p1k": "R$ 199,00", "pu": null, "s": "Proteína em pó para misturar em sucos, vitaminas, cafés ou água.", "u": "Cerca de 10 g por dia (1 colher de sopa) dissolvidos em água, suco, vitamina ou café.", "img": "colageno.jpg"}, {"n": "Creatina monohidratada pura", "c": "Suplementos e funcionais", "t": "A granel", "p100": "R$ 14,90", "p1k": "R$ 142,00", "pu": null, "s": "Suplemento usado por praticantes de atividade física para apoiar força e desempenho.", "u": "3 a 5 g por dia (cerca de 1 colher de chá) em água ou suco, todos os dias, no horário que preferir.", "img": "creatina.jpg"}, {"n": "Ginseng (Pfaffia) nacional em pó", "c": "Suplementos e funcionais", "t": "A granel", "p100": "R$ 4,99", "p1k": "R$ 47,00", "pu": null, "s": "Raiz brasileira em pó, usada tradicionalmente para energia e disposição.", "u": "1 colher (chá) por dia em sucos ou vitaminas, pela manhã.", "img": "ginseng.jpg"}, {"n": "Guaraná", "c": "Suplementos e funcionais", "t": "A granel", "p100": "R$ 6,49", "p1k": "R$ 62,00", "pu": null, "s": "Guaraná em pó com cafeína natural, para mais disposição. Vai bem em sucos e vitaminas.", "u": "1/2 a 1 colher (chá) em sucos ou água, pela manhã. Tem cafeína: evite à noite.", "img": "guarana.jpg"}, {"n": "Levedo de cerveja", "c": "Suplementos e funcionais", "t": "A granel", "p100": "R$ 9,99", "p1k": "R$ 95,00", "pu": null, "s": "Fonte de vitaminas do complexo B e proteínas. Vai em sucos, vitaminas e saladas.", "u": "1 colher (sopa) por dia em sucos, vitaminas ou polvilhado sobre saladas.", "img": "levedo.jpg"}, {"n": "Moringa em pó", "c": "Suplementos e funcionais", "t": "A granel", "p100": "R$ 10,99", "p1k": "R$ 104,00", "pu": null, "s": "Folha de moringa em pó, fonte de nutrientes. Para sucos verdes e vitaminas.", "u": "1 colher (chá) por dia em sucos verdes ou vitaminas.", "img": "moringa.jpg"}, {"n": "Spirulina", "c": "Suplementos e funcionais", "t": "A granel", "p100": "R$ 13,99", "p1k": "R$ 133,00", "pu": null, "s": "Microalga rica em proteínas, para sucos verdes, vitaminas e shakes.", "u": "1 colher (chá) por dia (cerca de 3 g) em sucos ou vitaminas.", "img": "spirulina.jpg"}, {"n": "Tribulus terrestris", "c": "Suplementos e funcionais", "t": "A granel", "p100": "R$ 9,99", "p1k": "R$ 95,00", "pu": null, "s": "Planta em pó usada tradicionalmente como suplemento por praticantes de atividade física.", "u": "Use apenas com orientação de um médico ou nutricionista, que vai indicar a dose certa para você.", "img": "tribulus.jpg"}, {"n": "Açafrão (puro)", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 2,99", "p1k": "R$ 28,00", "pu": null, "s": "Dá cor amarela e sabor suave a arroz, frango, sopas, ovos e molhos. Também vai bem em leite dourado.", "u": "Use 1/2 colher (chá) no arroz, frango ou sopas. Para leite dourado, 1 colher (chá) em 1 xícara de leite morno.", "img": "acafrao.jpg"}, {"n": "Alecrim em flocos", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 4,99", "p1k": "R$ 47,00", "pu": null, "s": "Aroma marcante para carnes, frango, batatas assadas, pães e azeites temperados.", "u": "Esfregue entre os dedos para soltar o aroma e use 1 colher (chá) para cada 500 g de carne ou batatas.", "img": "alecrim.jpg"}, {"n": "Alho em pó", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 4,49", "p1k": "R$ 43,00", "pu": null, "s": "Praticidade no dia a dia: tempera carnes, legumes, molhos, sopas e refogados sem precisar descascar.", "u": "1 colher (chá) equivale a uns 3 dentes de alho. Junte durante o preparo.", "img": "alho_po.jpg"}, {"n": "Alho frito", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 7,99", "p1k": "R$ 76,00", "pu": null, "s": "Crocante e dourado, para finalizar arroz, feijão, saladas, sopas e carnes na hora de servir.", "u": "Polvilhe na hora de servir, para manter a crocância.", "img": "alho_frito.jpg"}, {"n": "Amaciante de carne", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 4,50", "p1k": "R$ 39,50", "pu": null, "s": "Tempera e deixa carnes mais macias. Passe antes de assar, grelhar ou fritar.", "u": "Espalhe sobre a carne 15 a 30 minutos antes do preparo. Já contém sal: diminua o sal da receita.", "img": "amaciante.jpg"}, {"n": "Anis estrelado", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 15,00", "p1k": "R$ 143,00", "pu": null, "s": "Especiaria de sabor adocicado para chás, caldas, doces, compotas e vinho quente.", "u": "Use 1 a 2 estrelas para 1 litro de chá, calda ou vinho quente. Retire antes de servir.", "img": "anis.jpg"}, {"n": "Canela (em pó)", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 4,99", "p1k": "R$ 47,00", "pu": null, "s": "Para bolos, mingaus, frutas, cafés, vitaminas e doces caseiros.", "u": "Polvilhe sobre frutas, mingaus e cafés, ou use 1 colher (chá) na massa de bolos.", "img": "canela_po.jpg"}, {"n": "Canela inteira (em pau)", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 13,99", "p1k": "R$ 133,00", "pu": null, "s": "Aromatiza chás, quentão, arroz-doce, caldas e compotas. Libera o sabor aos poucos.", "u": "Ferva 1 a 2 paus na água, leite ou calda por 5 a 10 minutos. Retire antes de servir.", "img": "canela_pau.jpg"}, {"n": "Cebola em pó", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 8,00", "p1k": "R$ 74,00", "pu": null, "s": "Sabor de cebola sem lágrimas: carnes, molhos, sopas, patês e massas de pão.", "u": "1 colher (sopa) equivale a mais ou menos 1 cebola média. Use no preparo ou em molhos frios.", "img": "cebola_po.jpg"}, {"n": "Chimichurri (em flocos)", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 6,49", "p1k": "R$ 62,00", "pu": null, "s": "Mix de ervas para churrasco, carnes, frango e legumes. Pode virar molho com azeite.", "u": "Hidrate 2 colheres (sopa) em azeite com um fio de vinagre e deixe descansar 10 minutos antes de servir.", "img": "chimichurri.jpg"}, {"n": "Colorau", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 2,99", "p1k": "R$ 28,00", "pu": null, "s": "Dá cor avermelhada e sabor leve a arroz, feijão, carnes, peixes e ensopados.", "u": "1 colher (chá) no refogado já colore arroz, feijão ou carnes.", "img": "colorau.jpg"}, {"n": "Cravo-da-índia", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 19,99", "p1k": "R$ 190,00", "pu": null, "s": "Aroma intenso para doces, compotas, chás, quentão e carnes assadas.", "u": "Use 3 a 5 cravos em chás, caldas e compotas. Retire antes de servir.", "img": "cravo.jpg"}, {"n": "Endro em grão", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 6,99", "p1k": "R$ 66,00", "pu": null, "s": "Sabor fresco para peixes, conservas, picles, saladas e pães.", "u": "Use 1 colher (chá) em peixes, molhos de iogurte e conservas.", "img": "endro.jpg"}, {"n": "Ervas finas", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 7,99", "p1k": "R$ 76,00", "pu": null, "s": "Mistura clássica de ervas para molhos, saladas, omeletes, carnes brancas e legumes.", "u": "Junte no final do preparo ou em molhos frios para preservar o aroma.", "img": "ervas_finas.jpg"}, {"n": "Fenogrego (em pó)", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 5,49", "p1k": "R$ 52,00", "pu": null, "s": "Sabor levemente amargo e adocicado, muito usado em curries, pães e temperos indianos.", "u": "Sabor intenso: comece com 1/2 colher (chá) em curries, pães e marinadas.", "img": "fenogrego.jpg"}, {"n": "Gengibre", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 5,99", "p1k": "R$ 57,00", "pu": null, "s": "Picância fresca para chás, sucos, marinadas, refogados e receitas orientais.", "u": "Para chá, 1 colher (chá) em 1 xícara de água quente por 5 minutos. Na cozinha, vai em marinadas e refogados.", "img": "gengibre.jpg"}, {"n": "Lemon pepper", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 6,49", "p1k": "R$ 62,00", "pu": null, "s": "Pimenta com raspas de limão para peixes, frango, saladas, legumes e batatas.", "u": "Polvilhe sobre peixes, frango e legumes antes de grelhar ou assar.", "img": "lemon_pepper.jpg"}, {"n": "Louro", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 6,99", "p1k": "R$ 66,00", "pu": null, "s": "Folhas que perfumam feijão, ensopados, molhos de tomate, sopas e carnes cozidas.", "u": "Coloque 1 a 2 folhas no feijão, ensopados ou molhos. Retire antes de servir.", "img": "louro.jpg"}, {"n": "Manjericão", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 4,00", "p1k": "R$ 35,00", "pu": null, "s": "Erva essencial para molho de tomate, pizzas, massas, saladas e bruschettas.", "u": "Junte no fim do cozimento ou direto sobre pizzas, massas e saladas.", "img": "manjericao.jpg"}, {"n": "Mostarda amarela", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 6,50", "p1k": "R$ 60,50", "pu": null, "s": "Para molhos, marinadas, sanduíches e para empanar ou temperar carnes.", "u": "Use em marinadas, molhos e conservas. Comece com 1 colher (chá) por receita.", "img": "mostarda.jpg"}, {"n": "Orégano turco", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 2,49", "p1k": "R$ 24,00", "pu": null, "s": "Aroma intenso para pizzas, massas, molhos, saladas e queijos.", "u": "Esfregue entre as mãos e polvilhe sobre pizzas, massas e saladas.", "img": "oregano.jpg"}, {"n": "Páprica defumada", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 3,99", "p1k": "R$ 38,00", "pu": null, "s": "Sabor de defumado para carnes, feijão, batatas, ovos e molhos de churrasco.", "u": "Use 1 colher (chá) em carnes, feijão ou batatas. Refogue rapidamente no óleo para realçar o sabor.", "img": "paprica_defumada.jpg"}, {"n": "Páprica doce", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 3,49", "p1k": "R$ 33,00", "pu": null, "s": "Cor e sabor suave, sem ardência, para frango, peixes, arroz, legumes e recheios.", "u": "Use 1 colher (chá) no tempero de frango, peixes e arroz, ou polvilhe para finalizar.", "img": "paprica_doce.jpg"}, {"n": "Páprica picante", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 3,49", "p1k": "R$ 33,00", "pu": null, "s": "Para quem gosta de ardência: carnes, ensopados, molhos, feijão e petiscos.", "u": "Comece com 1/2 colher (chá) e ajuste a ardência ao seu gosto.", "img": "paprica_picante.jpg"}, {"n": "Pimenta calabresa", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 4,99", "p1k": "R$ 47,00", "pu": null, "s": "Flocos picantes para pizzas, massas, molhos, carnes e marinadas.", "u": "Polvilhe a gosto sobre pizzas e massas, ou junte ao refogado.", "img": "calabresa.jpg"}, {"n": "Pimenta-do-reino", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 4,99", "p1k": "R$ 47,00", "pu": null, "s": "A pimenta do dia a dia para carnes, saladas, sopas, molhos e arroz.", "u": "Uma pitada no preparo ou para finalizar qualquer prato salgado.", "img": "pimenta_reino.jpg"}, {"n": "Sal rosa do Himalaia fino", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 2,49", "p1k": "R$ 24,00", "pu": null, "s": "Sal fino de cor rosada para temperar e finalizar pratos em geral.", "u": "Use como o sal comum, na mesma quantidade ou um pouco menos.", "img": "sal_rosa.jpg"}, {"n": "Salsa, cebola e alho", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 10,00", "p1k": "R$ 96,00", "pu": null, "s": "Trio desidratado pronto para carnes, arroz, feijão, sopas e refogados.", "u": "Junte 1 colher (sopa) ao refogado ou direto no prato.", "img": "salsa_cebola_alho.jpg"}, {"n": "Tempero Ana Maria", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 5,49", "p1k": "R$ 52,00", "pu": null, "s": "Tempero completo para carnes, frango, legumes e refogados do dia a dia.", "u": "Use cerca de 1 colher (chá) para cada 500 g de carne, frango ou legumes. Prove antes de acrescentar sal.", "img": "ana_maria.jpg"}, {"n": "Tempero baiano", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 2,99", "p1k": "R$ 28,00", "pu": null, "s": "Mistura colorida e aromática para peixes, frutos do mar, moquecas, arroz e feijão.", "u": "Use 1 colher (chá) no refogado de peixes, moquecas, arroz e feijão.", "img": "baiano.jpg"}, {"n": "Tempero do Edu", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 6,49", "p1k": "R$ 62,00", "pu": null, "s": "Mix de especiarias para carnes, frango, batatas e legumes assados.", "u": "Use cerca de 1 colher (chá) para cada 500 g de carne, frango ou legumes. Prove antes de acrescentar sal.", "img": "edu.jpg"}, {"n": "Tempero pega marido", "c": "Temperos e condimentos", "t": "A granel", "p100": "R$ 7,49", "p1k": "R$ 71,00", "pu": null, "s": "Tempero completo e marcante para carnes vermelhas, frango e churrasco.", "u": "Use cerca de 1 colher (chá) para cada 500 g de carne, frango ou legumes. Prove antes de acrescentar sal.", "img": "pega_marido.jpg"}, {"n": "Barra Protein Barflash Caramel Choco - 35 g", "c": "Barras e snacks", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 6,99", "s": "Barra proteica sabor caramelo com chocolate, prática para o lanche ou pós-treino.", "u": "Pronta para comer, no lanche ou depois do treino.", "img": null}, {"n": "Barra Protein Barflash Choco BR - 35 g", "c": "Barras e snacks", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 6,99", "s": "Barra proteica sabor chocolate branco, prática para o lanche ou pós-treino.", "u": "Pronta para comer, no lanche ou depois do treino.", "img": null}, {"n": "Barra Protein Barflash Chocolate - 35 g", "c": "Barras e snacks", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 6,99", "s": "Barra proteica sabor chocolate, prática para o lanche ou pós-treino.", "u": "Pronta para comer, no lanche ou depois do treino.", "img": null}, {"n": "Extrato de própolis Flora Nativa 15% - 30 ml", "c": "Óleos, extratos e vinagres", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 23,90", "s": "Extrato de própolis em gotas, de uso tradicional. Siga a dose do rótulo.", "u": "Siga a dose do rótulo, diluída em um pouco de água. Não indicado para alérgicos a produtos de abelha.", "img": null}, {"n": "Óleo de coco Adelcoco sem sabor - 200 ml", "c": "Óleos, extratos e vinagres", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 22,90", "s": "Óleo de coco sem gosto de coco, para cozinhar, refogar, assar e fazer receitas.", "u": "Use para refogar, assar e untar formas, no lugar de outros óleos. Abaixo de 24 °C ele endurece: é normal.", "img": null}, {"n": "Vinagre de maçã orgânico 4% Almaromi - 280 ml", "c": "Óleos, extratos e vinagres", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 17,90", "s": "Vinagre orgânico para temperar saladas, marinadas e molhos.", "u": "Tempere saladas e marinadas. Para beber, dilua 1 colher (sopa) em 1 copo de água.", "img": null}, {"n": "Coenzima Q10 Bioceutica - 60 cápsulas", "c": "Suplementos e vitaminas", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 52,90", "s": "Suplemento de coenzima Q10, composto presente nas células e procurado pela ação antioxidante.", "u": "Siga a dose indicada no rótulo ou a orientação do seu médico ou nutricionista. De preferência junto a uma refeição.", "img": null}, {"n": "Colágeno tipo 2 + Vit. C Apis Nutri 500 mg - 60 cápsulas", "c": "Suplementos e vitaminas", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 35,90", "s": "Colágeno tipo 2 com vitamina C, procurado para o cuidado com as articulações.", "u": "Siga a dose indicada no rótulo ou a orientação do seu médico ou nutricionista.", "img": null}, {"n": "Ferro quelato + Vit. C Flora Nativa - 60 cápsulas", "c": "Suplementos e vitaminas", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 28,90", "s": "Ferro com vitamina C. O ferro auxilia na formação das células vermelhas do sangue.", "u": "Siga a dose indicada no rótulo ou a orientação do seu médico ou nutricionista. Evite tomar junto com leite ou café.", "img": null}, {"n": "Melatonina + Triptofano + Vitaminas Medinal – 60 cápsulas", "c": "Suplementos e vitaminas", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 34,90", "s": "Suplemento com melatonina, triptofano e vitaminas, procurado para a rotina da noite.", "u": "Siga a dose indicada no rótulo ou a orientação do seu médico ou nutricionista. Normalmente cerca de 30 minutos antes de dormir.", "img": null}, {"n": "Multivitamínico A-Z Flora Nativa - 60 cápsulas", "c": "Suplementos e vitaminas", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 27,90", "s": "Vitaminas e minerais de A a Z em uma cápsula, para complementar a alimentação.", "u": "Siga a dose indicada no rótulo ou a orientação do seu médico ou nutricionista. De preferência junto a uma refeição.", "img": null}, {"n": "Vitamina B12 metil Bioceutica - 60 cápsulas", "c": "Suplementos e vitaminas", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 24,90", "s": "Vitamina B12 metilada. Auxilia na formação das células do sangue.", "u": "Siga a dose indicada no rótulo ou a orientação do seu médico ou nutricionista.", "img": null}, {"n": "Vitamina D Bioceutica 2000 UI - 60 cápsulas", "c": "Suplementos e vitaminas", "t": "Não granel", "p100": null, "p1k": null, "pu": "R$ 26,90", "s": "Vitamina D 2000 UI. Auxilia na absorção de cálcio e na manutenção dos ossos.", "u": "Siga a dose indicada no rótulo ou a orientação do seu médico ou nutricionista. De preferência junto a uma refeição.", "img": null}];
+</script>
+<script>
+/* =====================================================
+   DADOS DA LOJA — preencha aqui (deixe "" se não tiver)
+   ===================================================== */
+const LOJA = {
+  endereco: "Av. Alberto Nepomuceno, 339 · Centro, Fortaleza",
+  complemento: "1º andar · Box 104",
+  mapsLink: "https://maps.google.com/?q=" + encodeURIComponent("Av. Alberto Nepomuceno, 339, Centro, Fortaleza - CE"),
+  horario: "Segunda a sábado · 9h às 14h30",
+  whatsapp: "5585985709311",
+  email: "contato.naturaleof@gmail.com",
+  instagram: "naturale_of",
+  // Endereço do "app da web" da planilha de pedidos (Apps Script). Vazio = pedidos não são gravados.
+  // Login "Entrar com Google": ID do cliente OAuth (Google Cloud). Vazio = botão "Entrar" escondido.
+  googleClientId: "",
+  // Versão de teste: mostra a faixa no topo e marca os pedidos como TESTE. Troque para false quando o site for oficial.
+  beta: true,
+  planilha: "https://script.google.com/macros/s/AKfycbxxQqVkiNdFPW8uprOViaK35tWZ7G_8B80iHAE-i6LV5Yp10D7Hs3ThOPOktPFcTKMf/exec"
+};
+
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  if (LOJA.beta) {
+    document.documentElement.classList.add('is-beta');
+    $('#beta').hidden = false;
+    $('#betaFb').href = 'https://wa.me/' + LOJA.whatsapp + '?text=' + encodeURIComponent('Feedback do site da Naturale (versão de teste):\n\n');
+    $('#betaFb').target = '_blank'; $('#betaFb').rel = 'noopener';
+  }
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DATA = window.CATALOGO || [];
+
+  /* ---- Links e informações da loja ---- */
+  const igURL = `https://instagram.com/${LOJA.instagram}`;
+  const waMsg = encodeURIComponent('Olá, Naturale! Gostaria de fazer um pedido.');
+  const waURL = LOJA.whatsapp ? `https://wa.me/${LOJA.whatsapp}?text=${waMsg}` : igURL;
+  $$('.js-ig').forEach(a => { a.href = igURL; a.target = '_blank'; a.rel = 'noopener'; });
+  $$('.js-wa').forEach(a => { a.href = waURL; a.target = '_blank'; a.rel = 'noopener'; });
+  const fmtWA = n => n ? n.replace(/^55(\d{2})(\d{4,5})(\d{4})$/, '($1) $2-$3') : '';
+  const txt = {
+    endereco: LOJA.endereco || '[ Preencher endereço ]',
+    complemento: LOJA.complemento || '',
+    horario: LOJA.horario,
+    email: LOJA.email,
+    whatsappTexto: fmtWA(LOJA.whatsapp) || '[ Preencher WhatsApp ]',
+    instagram: '@' + LOJA.instagram
+  };
+  $$('[data-store]').forEach(el => {
+    const k = el.dataset.store; el.textContent = txt[k] || '';
+    if ((txt[k] || '').startsWith('[')) el.classList.add('todo');
+  });
+  if (!LOJA.horario) $('#infoHours').remove();
+  if (LOJA.email) $('#infoMail').href = 'mailto:' + LOJA.email; else $('#infoMail').remove();
+  const addr = $('#infoAddr');
+  addr.href = LOJA.mapsLink || (LOJA.endereco ? 'https://maps.google.com/?q=' + encodeURIComponent(LOJA.endereco) : '#contato');
+  $('#yr').textContent = new Date().getFullYear();
+
+  /* ---- Categorias ---- */
+  const ORDER = ['Chás e ervas','Temperos e condimentos','Grãos e sementes','Farinhas, fibras e cereais','Alimentos e snacks','Barras e snacks','Suplementos e funcionais','Suplementos e vitaminas','Óleos, extratos e vinagres','Limpeza'];
+  const counts = DATA.reduce((m, p) => (m[p.c] = (m[p.c] || 0) + 1, m), {});
+  const cats = ORDER.filter(c => counts[c]).concat(Object.keys(counts).filter(c => !ORDER.includes(c)));
+  const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+  $('#mq').innerHTML = [...cats, ...cats].map(c => `<span>${c}</span>`).join('');
+
+  $('#cats').innerHTML = cats.map((c, i) => `
+    <button class="cat rv" style="--d:${(i % 5) * 0.06}s" data-cat="${c}">
+      <svg class="bgleaf"><use href="#leaf2"/></svg>
+      <div><div class="n">${String(counts[c]).padStart(2, '0')}</div><h3>${c}</h3></div>
+      <small>Ver produtos <svg><use href="#arrow"/></svg></small>
+    </button>`).join('');
+  $$('.cat').forEach(b => b.addEventListener('click', () => { setCat(b.dataset.cat); $('#cardapio').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
+
+  /* ---- Pedido: preços, quantidades e carrinho ---- */
+  const MIN_G = 50, STEP_G = 50, ADD_G = 100;
+  const num = s => s ? +s.replace(/[^\d,]/g, '').replace(',', '.') : null;
+  DATA.forEach(p => { p.v100 = num(p.p100); p.v1k = num(p.p1k); p.vu = num(p.pu); p.unit = !p.v100; });
+  const byName = Object.fromEntries(DATA.map(p => [p.n, p]));
+  const BRL = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const fmtQ = (p, q) => p.unit ? `${q} un.` : q >= 1000 ? `${(q / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 3 })} kg` : `${q} g`;
+  const lineTotal = (p, q) => p.unit ? p.vu * q : (q >= 1000 && p.v1k ? p.v1k / 1000 * q : p.v100 / 100 * q);
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem('naturale-pedido') || '{}'); } catch (e) {}
+  Object.keys(cart).forEach(n => { if (!byName[n]) delete cart[n]; });
+  const save = () => { try { localStorage.setItem('naturale-pedido', JSON.stringify(cart)); } catch (e) {} };
+
+  function actHTML(p) {
+    const q = cart[p.n];
+    if (!q) return `<button class="add" data-add aria-label="Adicionar ${p.n}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Adicionar</button>`;
+    return `<div class="stepper"><button data-dec aria-label="Diminuir">−</button>
+      <label><input class="qty" type="number" inputmode="numeric" min="${p.unit ? 1 : MIN_G}" step="${p.unit ? 1 : STEP_G}" value="${q}" aria-label="Quantidade de ${p.n} em ${p.unit ? 'unidades' : 'gramas'}"><span>${p.unit ? 'un' : 'g'}</span></label>
+      <button data-inc aria-label="Aumentar">+</button></div><small class="sub">${BRL(lineTotal(p, q))}</small>`;
+  }
+  function setQty(p, q) {
+    if (q === null || q <= 0) delete cart[p.n];
+    else cart[p.n] = p.unit ? Math.max(1, Math.round(q)) : Math.max(MIN_G, Math.round(q));
+    save(); refresh(p);
+  }
+  function refresh(p) {
+    // guarda o foco para não perder o lugar ao redesenhar
+    const a = document.activeElement, holder = a && a.closest && a.closest('.act[data-i]');
+    const key = holder && (a.hasAttribute('data-inc') ? 'data-inc' : a.hasAttribute('data-dec') ? 'data-dec' : a.hasAttribute('data-add') ? 'data-add' : null);
+    const inDrawer = holder && holder.closest('#drawer');
+    if (p) {
+      const i = DATA.indexOf(p);
+      $$(`.act[data-i="${i}"]`).forEach(el => { if (!el.closest('#drawer')) el.innerHTML = actHTML(p); });
+      $$(`[data-row="${i}"]`).forEach(r => r.classList.toggle('in-cart', !!cart[p.n]));
+    }
+    renderCart();
+    if (holder && key) {
+      const k2 = `[${key === 'data-add' ? 'data-inc' : key}]`;
+      const box = inDrawer ? $(`#drawer .act[data-i="${holder.dataset.i}"]`) : holder;
+      const el = (box && box.querySelector(k2)) || (box && box.querySelector('[data-add]')) || (inDrawer ? $('#drClose') : null);
+      el && el.focus({ preventScroll: true });
+    }
+  }
+  function renderCart() {
+    const names = Object.keys(cart);
+    const total = names.reduce((s, n) => s + lineTotal(byName[n], cart[n]), 0);
+    const bar = $('#cartbar');
+    const had = bar.classList.contains('show');
+    $('#cbCount').textContent = names.length;
+    $('#cbTotal').textContent = BRL(total);
+    bar.classList.toggle('show', names.length > 0);
+    document.body.classList.toggle('has-cart', names.length > 0);
+    if (had && names.length && !reduce) bar.animate([{ transform: 'translate(var(--tx,-50%),0) scale(1.05)' }, { transform: 'translate(var(--tx,-50%),0) scale(1)' }], { duration: 300 });
+    $('#drTotal').textContent = BRL(total);
+    $('#drSub').textContent = names.length ? `${names.length} ${names.length > 1 ? 'produtos' : 'produto'}` : '';
+    $('#drList').innerHTML = names.length ? names.map(n => {
+      const p = byName[n], i = DATA.indexOf(p);
+      return `<div class="ci"><span class="ci-n"><span class="th">${photo(p)}</span><span>${p.n}<small>${p.unit ? p.pu + ' / unidade' : p.p100 + ' / 100 g' + (p.p1k ? ' · ' + p.p1k + ' / kg' : '')}</small></span></span>
+        <button class="rm" data-rm="${i}">Remover</button>
+        <div class="act" data-i="${i}">${actHTML(p)}</div></div>`;
+    }).join('') : `<div class="dr-empty"><svg viewBox="0 0 120 120"><use href="#sprout"/></svg>Seu pedido está vazio.<br>Toque em <b>Adicionar</b> no cardápio para começar.</div>`;
+    $('#sendWA').setAttribute('aria-disabled', names.length ? 'false' : 'true');
+    const sn = $('#sendNote'); if (sn) sn.hidden = true;
+    $('#clearCart').style.display = names.length ? '' : 'none';
+  }
+  /* número do pedido: o mesmo pedido (mesmos itens, nome e obs.) mantém o mesmo número */
+  let lastSig = '', lastCode = '';
+  function orderCode() {
+    const sig = JSON.stringify([Object.entries(cart).sort(), $('#cName').value.trim(), $('#cObs').value.trim()]);
+    if (sig !== lastSig) {
+      const A = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', d = new Date(), r = new Uint32Array(4);
+      crypto.getRandomValues(r);
+      lastCode = String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + [...r].map(x => A[x % A.length]).join('');
+      lastSig = sig;
+    }
+    return lastCode;
+  }
+  /* grava o pedido na planilha Google (não espera resposta: o WhatsApp abre na hora) */
+  function registrarPedido(code) {
+    if (!LOJA.planilha) return false;
+    const itens = Object.keys(cart).map(n => {
+      const p = byName[n], q = cart[n];
+      return { n, q: p.unit ? q : q / 1000, v: Math.round(lineTotal(p, q) * 100) / 100 };
+    });
+    let conta = null; try { conta = JSON.parse(localStorage.getItem('naturale-conta') || 'null'); } catch (e) {}
+    const body = JSON.stringify({ codigo: code, email: conta && conta.email, chave: conta && conta.chave, nome: $('#cName').value.trim(), obs: (LOJA.beta ? 'TESTE (site beta) ' : '') + $('#cObs').value.trim(), itens });
+    try {
+      fetch(LOJA.planilha, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+      return true;
+    } catch (e) { return false; }
+  }
+  function orderMessage(code) {
+    const names = Object.keys(cart);
+    const total = names.reduce((s, n) => s + lineTotal(byName[n], cart[n]), 0);
+    const lines = names.map(n => `• ${n}: ${fmtQ(byName[n], cart[n])} (${BRL(lineTotal(byName[n], cart[n]))})`);
+    const nome = $('#cName').value.trim(), obs = $('#cObs').value.trim();
+    return (LOJA.beta ? ['*[TESTE — site em versão beta]*'] : []).concat(['Olá, Naturale! Gostaria de fazer este pedido:', `*Pedido nº ${code}*`, '', ...lines, '', `*Total estimado: ${BRL(total)}*`])
+      .concat(nome ? ['', `Nome: ${nome}`] : []).concat(obs ? [`Obs.: ${obs}`] : []).join('\n');
+  }
+
+  // cliques em adicionar / + / − / remover (delegação)
+  document.addEventListener('click', e => {
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { setQty(DATA[+rm.dataset.rm], 0); return; }
+    const btn = e.target.closest('[data-add],[data-inc],[data-dec]');
+    if (!btn) return;
+    const p = DATA[+btn.closest('.act[data-i]').dataset.i], q = cart[p.n] || 0;
+    const step = p.unit ? 1 : STEP_G;
+    if (btn.hasAttribute('data-add')) setQty(p, p.unit ? 1 : ADD_G);
+    else if (btn.hasAttribute('data-inc')) setQty(p, q + step);
+    else setQty(p, q - step < (p.unit ? 1 : MIN_G) ? 0 : q - step);
+  });
+  // digitação da quantidade: confirma ao sair do campo ou com Enter
+  document.addEventListener('change', e => {
+    if (!e.target.matches('.qty')) return;
+    const p = DATA[+e.target.closest('.act[data-i]').dataset.i];
+    const v = parseInt(e.target.value, 10);
+    if (isNaN(v)) { e.target.value = cart[p.n]; return; }
+    setQty(p, v <= 0 ? 0 : v);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.qty')) e.target.blur(); });
+
+  const openCart = open => {
+    document.body.classList.toggle('cart-open', open);
+    $('#drawer').setAttribute('aria-hidden', !open);
+    if (open) setTimeout(() => $('#drClose').focus(), 50);
+  };
+  $('#cartbar').addEventListener('click', () => openCart(true));
+  $('#drClose').addEventListener('click', () => openCart(false));
+  $('#scrim').addEventListener('click', () => openCart(false));
+  addEventListener('keydown', e => e.key === 'Escape' && openCart(false));
+  $('#clearCart').addEventListener('click', () => { if (confirm('Limpar todos os itens do pedido?')) { const ps = Object.keys(cart).map(n => byName[n]); cart = {}; save(); ps.forEach(p => refresh(p)); renderCart(); } });
+  $('#sendWA').addEventListener('click', e => {
+    if (!Object.keys(cart).length) { e.preventDefault(); return; }
+    const code = orderCode();
+    e.currentTarget.href = `https://wa.me/${LOJA.whatsapp}?text=${encodeURIComponent(orderMessage(code))}`;
+    registrarPedido(code);
+    const note = $('#sendNote');
+    note.innerHTML = `Pedido <b>nº ${code}</b> gerado. Envie a mensagem no WhatsApp para a gente confirmar.`;
+    note.hidden = false;
+  });
+  // o botão "Fazer pedido" abre o carrinho quando já há itens
+  $$('.nav .js-wa').forEach(a => a.addEventListener('click', e => { if (Object.keys(cart).length) { e.preventDefault(); openCart(true); } }));
+
+  /* ---- Fotos e ficha do produto ---- */
+  const shortName = p => p.n.replace(/ [-–] \d.*$/, '');
+  const photo = p => p.img
+    ? `<img src="assets/produtos/${p.img}" alt="${p.n}" loading="lazy" decoding="async">`
+    : `<span class="noimg"><svg viewBox="0 0 100 100"><use href="#leaf2"/></svg></span>`;
+  const CAUTION = ['Chás e ervas', 'Suplementos e funcionais', 'Suplementos e vitaminas'];
+  let lastFocus = null;
+  function openSheet(p) {
+    const i = DATA.indexOf(p);
+    const prices = p.unit
+      ? `<span class="pill"><small>unidade</small>${p.pu}</span>`
+      : `<span class="pill"><small>100 g</small>${p.p100}</span>${p.p1k ? `<span class="pill lt"><small>1 kg</small>${p.p1k}</span>` : ''}`;
+    $('#sheetBody').innerHTML = `
+      <div class="sh-img">${photo(p)}</div>
+      <div class="sh-info">
+        <span class="tag">${p.c}${p.t === 'Não granel' ? ' · embalado' : ' · a granel'}</span>
+        <h3 id="shTitle">${p.n}</h3>
+        <div class="sh-prices">${prices}</div>
+        <h4>Para que serve</h4><p>${p.s}</p>
+        <h4>Como consumir</h4><p>${p.u}</p>
+        ${CAUTION.includes(p.c) ? '<p class="caution">Gestantes, lactantes, crianças e pessoas em tratamento médico devem consultar um profissional de saúde antes de consumir.</p>' : ''}
+        ${p.unit ? '' : '<p class="sh-min">Venda a partir de 50 g. Escolha a quantidade abaixo.</p>'}
+        <div class="act" data-i="${i}">${actHTML(p)}</div>
+      </div>`;
+    lastFocus = document.activeElement;
+    document.body.classList.add('sheet-open');
+    $('#sheet').setAttribute('aria-hidden', 'false');
+    setTimeout(() => $('#shClose').focus(), 60);
+  }
+  function closeSheet() {
+    if (!document.body.classList.contains('sheet-open')) return;
+    document.body.classList.remove('sheet-open');
+    $('#sheet').setAttribute('aria-hidden', 'true');
+    lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', e => {
+    const o = e.target.closest('[data-open]');
+    if (o) { e.preventDefault(); openSheet(DATA[+o.dataset.open]); }
+  });
+  $('#shClose').addEventListener('click', closeSheet);
+  $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+  addEventListener('keydown', e => e.key === 'Escape' && closeSheet());
+  $('#shCart').addEventListener('click', () => { closeSheet(); openCart(true); });
+
+  /* ---- Destaques ---- */
+  // Itens com mais saída em lojas de produtos naturais (pesquisa de mercado) que existem no catálogo
+  const FEATURED = ['Semente de chia premium', 'Psyllium (60%)', 'Colágeno hidrolisado', 'Creatina monohidratada pura',
+    'Linhaça dourada', 'Chá verde', 'Farinha de uva', 'Guaraná'];
+  $('#featTrack').innerHTML = FEATURED.map(n => {
+    const p = DATA.find(x => x.n === n); if (!p) return '';
+    const price = p.p100 ? [p.p100, '100 g'] : [p.pu, 'unidade'];
+    return `<article class="card">
+      <button class="art" data-open="${DATA.indexOf(p)}" aria-label="Ver detalhes de ${p.n}">${photo(p)}<span class="peek">Ver detalhes</span></button>
+      <span class="tag">${p.c}</span><h3>${shortName(p)}</h3><p class="card-d">${p.s}</p>
+      <div class="price"><b>${price[0]}</b><span>${price[1]}</span></div>
+      <div class="act" data-i="${DATA.indexOf(p)}">${actHTML(p)}</div></article>`;
+  }).join('');
+
+  /* ---- Cardápio ---- */
+  let curCat = 'Todos', q = '';
+  $('#chips').innerHTML = ['Todos', ...cats].map(c => `<button class="chip${c === 'Todos' ? ' on' : ''}" role="tab" data-cat="${c}">${c}<em>${c === 'Todos' ? DATA.length : counts[c]}</em></button>`).join('');
+  $$('.chip').forEach(b => b.addEventListener('click', () => setCat(b.dataset.cat)));
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+
+  function rowHTML(p) {
+    const badge = p.t === 'Não granel' ? '<small>embalado</small>' : '';
+    const i = DATA.indexOf(p), act = `<div class="act" data-i="${i}">${actHTML(p)}</div>`, cls = cart[p.n] ? ' in-cart' : '';
+    const nm = `<button class="nm" data-open="${i}"><span class="th">${photo(p)}</span><span class="nt">${p.n}${badge}<em>Para que serve e como consumir</em></span></button>`;
+    if (p.unit) return `<div class="row${cls}" data-row="${i}">${nm}<span class="pr un"><span class="lbl">unidade</span>${p.pu}</span>${act}</div>`;
+    return `<div class="row${cls}" data-row="${i}">${nm}
+      <span class="pr">${p.p100 ? `<span class="lbl">100 g</span>${p.p100}` : '<span class="dim">—</span>'}</span>
+      <span class="pr p1k ${p.p1k ? '' : 'dim'}">${p.p1k ? `<span class="lbl">1 kg</span>${p.p1k}` : '—'}</span>${act}</div>`;
+  }
+  function render() {
+    const nq = norm(q.trim());
+    let html = '', total = 0;
+    cats.forEach(c => {
+      if (curCat !== 'Todos' && c !== curCat) return;
+      const items = DATA.filter(p => p.c === c && (!nq || norm(p.n).includes(nq))).sort((a, b) => a.n.localeCompare(b.n, 'pt-BR'));
+      if (!items.length) return;
+      total += items.length;
+      const unit = items.every(p => p.pu && !p.p100);
+      html += `<div class="menu-group" id="cat-${slug(c)}"><h3>${c} <small>${items.length} ${items.length > 1 ? 'itens' : 'item'}</small></h3>
+        <div class="cols"><span>Produto</span>${unit ? '<span style="grid-column:span 2">Unidade</span>' : '<span>100 g</span><span>1 kg</span>'}<span class="c-act">Quantidade</span></div>
+        ${items.map(rowHTML).join('')}</div>`;
+    });
+    const list = $('#menuList');
+    list.innerHTML = html;
+    $('#empty').style.display = total ? 'none' : 'block';
+    if (!reduce) list.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.22,.8,.24,1)' });
+  }
+  function setCat(c) {
+    curCat = c;
+    $$('.chip').forEach(b => { const on = b.dataset.cat === c; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); });
+    render();
+  }
+  let t; $('#q').addEventListener('input', e => { clearTimeout(t); t = setTimeout(() => { q = e.target.value; render(); }, 120); });
+  render();
+  renderCart();
+
+  /* ---- Manifesto: palavras acendem conforme a rolagem ---- */
+  const man = $('#manifesto');
+  man.innerHTML = man.textContent.split(/(\*[^*]+\*)/).map(part => {
+    const hl = part.startsWith('*');
+    return part.replace(/\*/g, '').split(/\s+/).filter(Boolean).map(w => `<span class="w${hl ? ' hl' : ''}">${w}</span>`).join(' ');
+  }).join(' ');
+  const words = $$('.w', man);
+
+  /* ---- Revelação ao entrar na tela ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .14, rootMargin: '0px 0px -6% 0px' });
+  $$('.rv,.rv-scale').forEach(el => io.observe(el));
+
+  /* ---- Contadores ---- */
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = reduce ? 0 : 1600;
+    const tick = now => { const k = dur ? Math.min(1, (now - t0) / dur) : 1; el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  $$('[data-count]').forEach(el => cio.observe(el));
+
+  /* ---- Menu de seções ativo ---- */
+  const navLinks = $$('.nav a[href^="#"]:not(.btn)');
+  const sio = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main section[id]').forEach(s => sio.observe(s));
+
+  /* ---- Menu mobile ---- */
+  const burger = $('#burger');
+  const toggle = open => { document.body.classList.toggle('menu-open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); };
+  burger.addEventListener('click', () => toggle(!document.body.classList.contains('menu-open')));
+  $$('#nav a').forEach(a => a.addEventListener('click', () => toggle(false)));
+  addEventListener('keydown', e => e.key === 'Escape' && toggle(false));
+
+  /* ---- Loop de rolagem (parallax, progresso, destaques) ---- */
+  const hdr = $('#hdr'), bar = $('#progress'), fab = $('#fab');
+  const par = $$('[data-speed]');
+  const pin = $('#featPin'), track = $('#featTrack'), fbar = $('#featBar');
+  const wide = matchMedia('(min-width: 861px)');
+  let ticking = false;
+  function onScroll() {
+    const y = scrollY, vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    hdr.classList.toggle('scrolled', y > 40);
+    fab.classList.toggle('show', y > vh * .8);
+    if (!reduce) {
+      par.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        const base = el.style.transform.replace(/translate3d\([^)]*\)\s*/, '');
+        el.style.transform = `translate3d(0,${(-r.top) * +el.dataset.speed}px,0) ${base}`;
+      });
+    }
+    // palavras do manifesto
+    const mr = man.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (vh * .85 - mr.top) / (mr.height + vh * .35)));
+    const lit = reduce ? words.length : Math.round(p * words.length);
+    words.forEach((w, i) => w.classList.toggle('on', i < lit));
+    // destaques horizontais
+    if (wide.matches) {
+      const pr = pin.getBoundingClientRect();
+      const dist = pr.height - vh;
+      const k = Math.min(1, Math.max(0, -pr.top / dist));
+      const shift = Math.max(0, track.scrollWidth - innerWidth + innerWidth * .04);
+      track.style.transform = `translate3d(${-k * shift}px,0,0)`;
+      fbar.style.transform = `scaleX(${k})`;
+    }
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  requestAnimationFrame(() => document.body.classList.add('loaded'));
+})();
+</script>
+<script>
+/* ===== Conta do cliente: "Entrar com Google" =====
+   A senha fica com o Google: o site recebe só um token assinado, que a planilha confere no Google.
+   No aparelho fica guardado apenas: nome, e-mail, WhatsApp, cupom e uma chave aleatória. */
+{
+  const $ = s => document.querySelector(s);
+  const KEY = 'naturale-conta';
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const ler = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+  const gravar = c => { try { c ? localStorage.setItem(KEY, JSON.stringify(c)) : localStorage.removeItem(KEY); } catch (e) {} };
+  const fmtZap = z => { const d = String(z || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : d.length === 10 ? `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}` : d; };
+  const primeiro = n => String(n || '').trim().split(/\s+/)[0] || '';
+  const ligado = !!(LOJA.googleClientId && LOJA.planilha);
+  let cred = null, perfilG = null, voltar = null;
+
+  function jwt(t) {
+    try {
+      const b = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(decodeURIComponent(atob(b).split('').map(c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join('')));
+    } catch (e) { return {}; }
+  }
+  async function api(dados) {
+    const r = await fetch(LOJA.planilha, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) });
+    return r.json();
+  }
+
+  /* --- interface --- */
+  const panel = $('#accPanel'), dlg = $('#acc');
+  const fechar = '<button class="x" data-acc-close aria-label="Fechar">&times;</button>';
+  const avatar = (nome, foto) => `<span class="av">${foto ? `<img src="${esc(foto)}" alt="" referrerpolicy="no-referrer">` : esc(primeiro(nome).charAt(0).toUpperCase())}</span>`;
+  const cupomHTML = c => c && c.cupom ? `<div class="cupom"><small>Cupom de agradecimento</small><b>${esc(c.cupom)}</b><span>${c.cupomUsado ? 'Este cupom já foi usado. Obrigado!' : 'Obrigado por testar nosso site! Mostre este código na sua próxima compra para ganhar um desconto especial.'}</span></div>` : '';
+
+  const views = {
+    entrar: () => `${fechar}
+      <h3 id="accTitle">${editando ? 'Confirme que é você' : LOJA.beta ? 'Cadastre-se e ganhe um cupom' : 'Cadastre-se na Naturale'}</h3>
+      ${LOJA.beta ? '<p>Você está testando nosso site. Como agradecimento, quem se cadastrar agora ganha um <b>cupom de desconto</b> para uma compra futura.</p>' : ''}
+      <ul class="perks"><li>Promoções e avisos de produtos que chegaram</li><li>Seu nome já preenchido nos pedidos</li><li>Atendimento mais rápido pelo WhatsApp</li></ul>
+      <div class="gbox" id="gBtn"><span class="muted">Carregando…</span></div>
+      <p class="muted">Você entra com sua conta Google: <b>a senha fica com o Google</b>, a Naturale nunca vê nem guarda.</p>
+      <button class="lk" data-acc-view="priv">Como usamos seus dados</button>`,
+    aguarde: () => `${fechar}<h3 id="accTitle">Só um instante…</h3><p class="muted">Conferindo seu login com o Google.</p>`,
+    completar: () => {
+      const c = ler() || {};
+      return `${fechar}
+      <h3 id="accTitle">${c.email ? 'Seus dados' : 'Falta pouco'}</h3>
+      <div class="who">${avatar(perfilG.nome, perfilG.foto)}<span><b>${esc(perfilG.nome)}</b><small>${esc(perfilG.email)}</small></span></div>
+      <form id="accForm" novalidate style="display:grid;gap:14px">
+        <label class="f">Seu nome<input type="text" id="accNome" autocomplete="name" maxlength="80" value="${esc(c.nome || perfilG.nome)}"></label>
+        <label class="f">WhatsApp (com DDD)<input type="tel" id="accZap" inputmode="tel" autocomplete="tel-national" placeholder="(85) 90000-0000" value="${esc(fmtZap(c.whatsapp))}"></label>
+        <label class="chk"><input type="checkbox" id="accOk" ${c.aceita ? 'checked' : ''}><span>Quero receber promoções e avisos da Naturale por WhatsApp e e-mail. Posso sair quando quiser.</span></label>
+        <p class="err" id="accErr" hidden></p>
+        <button class="btn btn-lime" type="submit" id="accSave">${c.email ? 'Salvar' : 'Concluir cadastro'}</button>
+      </form>
+      <button class="lk" data-acc-view="priv">Como usamos seus dados</button>`;
+    },
+    conta: () => {
+      const c = ler();
+      return `${fechar}
+      <h3 id="accTitle">Olá, ${esc(primeiro(c.nome))}!</h3>
+      <div class="who">${avatar(c.nome, c.foto)}<span><b>${esc(c.nome)}</b><small>${esc(c.email)}</small><small>WhatsApp ${esc(fmtZap(c.whatsapp))}</small></span></div>
+      ${cupomHTML(c)}
+      <p class="muted">${c.aceita ? 'Você recebe nossas promoções e avisos. Para parar, edite seus dados e desmarque a opção.' : 'Você não está recebendo promoções. Para receber, edite seus dados e marque a opção.'}</p>
+      <div class="row2"><button class="lk" data-acc-edit>Editar meus dados</button><button class="lk" data-acc-view="priv">Privacidade</button><button class="lk" data-acc-sair>Sair</button></div>`;
+    },
+    priv: () => `${fechar}
+      <h3 id="accTitle">Como usamos seus dados</h3>
+      <ul class="priv">
+        <li><b>O que guardamos:</b> nome, e-mail, WhatsApp, se você aceita promoções e os pedidos feitos pelo site.</li>
+        <li><b>Senha:</b> não temos. O login é feito pelo Google, que só nos confirma seu nome e e-mail.</li>
+        <li><b>Para quê:</b> atender seus pedidos e, só se você autorizar, mandar promoções e avisos da loja.</li>
+        <li><b>Com quem:</b> ninguém. Seus dados ficam com a Naturale e não são vendidos nem repassados.</li>
+        <li><b>Seus direitos:</b> você pode corrigir, parar de receber mensagens ou pedir para apagar seus dados a qualquer momento, pelo WhatsApp ${esc(fmtZap(LOJA.whatsapp))} ou pelo e-mail ${esc(LOJA.email)}.</li>
+      </ul>
+      <a class="btn btn-lime" href="https://wa.me/${esc(LOJA.whatsapp)}?text=${encodeURIComponent('Olá, Naturale! Quero pedir a exclusão dos meus dados de cadastro do site.')}" target="_blank" rel="noopener">Pedir exclusão dos meus dados</a>
+      ${voltar ? `<button class="lk" data-acc-view="${voltar}">Voltar</button>` : ''}`,
+    erro: msg => `${fechar}<h3 id="accTitle">Não deu certo</h3><p>${esc(msg)}</p><button class="btn btn-lime" data-acc-view="entrar">Tentar de novo</button>`
+  };
+
+  let lastFocus = null;
+  function mostrar(v, arg) {
+    if (v === 'priv') voltar = ['entrar', 'completar', 'conta'].includes(atual) ? atual : null;
+    atual = v;
+    panel.innerHTML = views[v](arg);
+    if (v === 'entrar') botaoGoogle();
+    if (v === 'completar') {
+      const zap = $('#accZap');
+      zap.addEventListener('input', () => { const pos = zap.value.length; zap.value = fmtZap(zap.value.replace(/\D/g, '').slice(0, 11)); });
+      $('#accForm').addEventListener('submit', salvar);
+    }
+    const foco = panel.querySelector('input,[data-acc-close]');
+    foco && setTimeout(() => foco.focus({ preventScroll: true }), 60);
+  }
+  let atual = '';
+  function abrir(v) {
+    if (!ligado && v !== 'priv') return;
+    lastFocus = document.activeElement;
+    document.body.classList.remove('menu-open');
+    mostrar(v || (ler() ? 'conta' : 'entrar'));
+    document.body.classList.add('acc-open');
+    dlg.setAttribute('aria-hidden', 'false');
+  }
+  function fecharDlg() {
+    if (!document.body.classList.contains('acc-open')) return;
+    document.body.classList.remove('acc-open');
+    dlg.setAttribute('aria-hidden', 'true');
+    lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true });
+  }
+
+  /* --- Google --- */
+  let gisPronto = null;
+  function carregarGIS() {
+    if (!gisPronto) gisPronto = new Promise((ok, falha) => {
+      const sc = document.createElement('script');
+      sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+      sc.onload = () => { google.accounts.id.initialize({ client_id: LOJA.googleClientId, callback: aoEntrar, ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true }); ok(); };
+      sc.onerror = () => { gisPronto = null; falha(); };
+      document.head.appendChild(sc);
+    });
+    return gisPronto;
+  }
+  function botaoGoogle() {
+    carregarGIS().then(() => {
+      const box = $('#gBtn'); if (!box) return;
+      box.innerHTML = '';
+      google.accounts.id.renderButton(box, { theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'pt-BR', width: Math.min(320, box.clientWidth || 300) });
+    }).catch(() => { const box = $('#gBtn'); if (box) box.innerHTML = '<p class="err">Não foi possível carregar o login do Google. Verifique a internet e tente de novo.</p>'; });
+  }
+  async function aoEntrar(resp) {
+    cred = resp.credential;
+    const t = jwt(cred);
+    perfilG = { nome: t.name || '', email: t.email || '', foto: t.picture || '' };
+    mostrar('aguarde');
+    try {
+      const r = await api({ tipo: 'login', credential: cred });
+      if (!r.ok) throw new Error(r.erro || 'erro');
+      if (r.novo || editando) { editando = false; mostrar('completar'); return; }
+      gravar(Object.assign({}, r.cliente, { foto: perfilG.foto }));
+      atualizarTudo(); mostrar('conta');
+    } catch (e) { mostrar('erro', 'Não conseguimos confirmar seu login agora. Tente de novo em instantes.'); }
+  }
+  let editando = false;
+  async function salvar(e) {
+    e.preventDefault();
+    const err = $('#accErr'), btn = $('#accSave');
+    const zap = $('#accZap').value.replace(/\D/g, '');
+    if (zap.length < 10 || zap.length > 11) { err.textContent = 'Digite seu WhatsApp com DDD, por exemplo (85) 98570-0000.'; err.hidden = false; $('#accZap').focus(); return; }
+    err.hidden = true; btn.disabled = true; btn.textContent = 'Salvando…';
+    try {
+      const r = await api({ tipo: 'cliente', credential: cred, nome: $('#accNome').value.trim(), whatsapp: '55' + zap, aceita: $('#accOk').checked });
+      if (!r.ok) throw new Error(r.erro || 'erro');
+      gravar(Object.assign({}, r.cliente, { foto: perfilG.foto }));
+      atualizarTudo(); mostrar('conta');
+    } catch (x) {
+      btn.disabled = false; btn.textContent = 'Tentar de novo';
+      err.textContent = /inválido/.test(x.message) && /login/.test(x.message) ? 'Seu login expirou. Feche e entre de novo com o Google.' : 'Não conseguimos salvar agora. Tente de novo em instantes.';
+      err.hidden = false;
+    }
+  }
+
+  /* --- estado no site --- */
+  function atualizarTudo() {
+    const c = ler();
+    const link = $('#accLink');
+    if (ligado) {
+      link.hidden = false;
+      link.innerHTML = c ? `<span class="dot">${esc(primeiro(c.nome).charAt(0).toUpperCase())}</span>${esc(primeiro(c.nome))}` : 'Entrar';
+      link.setAttribute('aria-label', c ? 'Minha conta' : 'Entrar ou cadastrar');
+      const bc = $('#betaCup'); if (bc) bc.hidden = !LOJA.beta || !!c;
+    }
+    const nome = $('#cName');
+    if (c && nome && !nome.value) nome.value = c.nome;
+  }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('.js-acc');
+    if (a) { e.preventDefault(); abrir(); return; }
+    if (e.target.closest('.js-priv')) { e.preventDefault(); voltar = null; lastFocus = document.activeElement; atual = ''; panel.innerHTML = views.priv(); document.body.classList.add('acc-open'); dlg.setAttribute('aria-hidden', 'false'); return; }
+    if (!dlg.contains(e.target)) return;
+    if (e.target === dlg || e.target.closest('[data-acc-close]')) { fecharDlg(); return; }
+    const v = e.target.closest('[data-acc-view]'); if (v) { mostrar(v.dataset.accView); return; }
+    if (e.target.closest('[data-acc-edit]')) { editando = true; const c = ler(); perfilG = { nome: c.nome, email: c.email, foto: c.foto }; mostrar('entrar'); return; }
+    if (e.target.closest('[data-acc-sair]')) { gravar(null); try { google.accounts.id.disableAutoSelect(); } catch (x) {} atualizarTudo(); const n = $('#cName'); if (n) n.value = ''; fecharDlg(); }
+  });
+  addEventListener('keydown', e => e.key === 'Escape' && fecharDlg());
+  if (location.hash === '#conta' && ligado) abrir();
+  if (location.hash === '#privacidade') document.querySelector('.js-priv').click();
+  atualizarTudo();
+}
+</script>
+
+</body>
+</html>
